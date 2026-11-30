@@ -494,22 +494,46 @@
     notes.set(key, { ...current().questions[state().question], key, sampleId: currentId, page: current().page, quote: current().quote, selected: state().reference?.text || '' });
     renderShelves(); renderAnswer(); say(`已收藏。笔记里已有 ${notes.size} 条理解。`);
   });
-  $('#export-sample').addEventListener('click', () => {
+  function exportSample(includeDrafts = false) {
     const lines = ['# 页间 · 我的阅读体验', '', '> 预置教学内容；批注由本次体验填写。', ''];
     for (const note of notes.values()) lines.push(`## ${note.title}`, '', note.question, '', note.answer, '', `第 ${note.page} 页原文：`, '', `> ${note.quote}`, '', ...(note.selected ? ['引用选段：', '', `> ${note.selected}`, ''] : []));
     for (const sample of samples) for (const mark of states.get(sample.id).marks) lines.push('## 高亮与批注', '', `${sample.label} · 第 ${sample.page} 页 · ${mark.scope === 'original' ? '原文' : '译文'} · ${mark.color ? colors[mark.color][1] : '无高亮'}`, '', `> ${mark.text}`, '', ...(mark.note ? [mark.note, ''] : []));
     for (const sample of samples) if (states.get(sample.id).translation !== sample.translation) lines.push(`## 我的译文 · ${sample.label}`, '', states.get(sample.id).translation, '');
+    if (includeDrafts) {
+      for (const sample of samples) {
+        const item = states.get(sample.id);
+        if (item.editing && item.draft !== item.translation) lines.push('## 译文草稿 · 第 ' + sample.page + ' 页', '', item.draft, '');
+      }
+      if (pendingAnnotation && $('#sample-annotation-input').value.trim()) {
+        lines.push('## 批注草稿', '', '> ' + pendingAnnotation.text, '', $('#sample-annotation-input').value.trim(), '');
+      }
+    }
     lines.push('## 素材出处', '', 'Leveling the Playing Field: Carefully Comparing Classical and Learned Controllers for Quadrotor Trajectory Tracking（2025）。', '', 'Pratik Kunapuli、Jake Welde、Dinesh Jayaraman、Vijay Kumar。', '', 'https://arxiv.org/abs/2506.17832v1', '', 'CC BY 4.0：https://creativecommons.org/licenses/by/4.0/ 。中文为教学改编，非现场模型回答；作者不为软件背书。', '');
     const url = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' }));
     const link = document.createElement('a'); link.href = url; link.download = '页间-我的阅读体验.md'; document.body.append(link); link.click(); link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000); say('笔记、批注与修改的译文已导出。');
-  });
+  }
+  $('#export-sample').addEventListener('click', () => exportSample());
+  const resetPrompt = $('#reset-sample-dialog');
+
   $('#reset-sample').addEventListener('click', () => {
+    const hasChanges = !$('#export-sample').disabled || (pendingAnnotation && $('#sample-annotation-input').value.trim())
+      || samples.some(sample => { const item = states.get(sample.id); return item.editing && item.draft !== item.translation; });
+    if (!hasChanges) { resetSample(); return; }
+    resetPrompt.returnValue = 'cancel';
+    resetPrompt.showModal();
+  });
+  resetPrompt.addEventListener('close', () => {
+    if (resetPrompt.returnValue === 'cancel') return;
+    if (resetPrompt.returnValue === 'export') exportSample(true);
+    resetSample();
+  });
+  function resetSample() {
     for (const animation of animations) animation.cancel(); animations.clear();
     hidePopover(); activeSelection = null; pendingAnnotation = null; annotationEditor.hidden = true; getSelection()?.removeAllRanges(); notes.clear(); matches = []; matchIndex = -1;
     for (const sample of samples) states.set(sample.id, freshState(sample));
     $('#sample-search').value = ''; $('#search-count').textContent = ''; $('#previous-match').disabled = $('#next-match').disabled = true;
     setView('parallel'); selectSample('fairness'); renderShelves(); showTool('marks'); say('本次体验已重置。');
-  });
+  }
   renderReader(); renderAnswer(); renderShelves();
 })();

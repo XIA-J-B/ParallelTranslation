@@ -228,6 +228,8 @@ button[data-highlight][aria-pressed=true]{box-shadow:0 0 0 2px var(--accent)}
 .translation-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:15px}
 .translation-heading .sample-text-button{font-size:10px;padding:2px 0}
 .editor-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:12px}
+#reset-sample-dialog{max-width:min(30rem,calc(100vw - 2rem));padding:24px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px}
+#reset-sample-dialog::backdrop{background:#0d121a99}
 #translation-editor{margin:12px 0 22px}
 #translation-input,.annotation-editor textarea{box-sizing:border-box;width:100%;min-height:80px;resize:vertical;border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:4px;font:13px/1.8 var(--sans);padding:9px}
 #translation-input:focus,.annotation-editor textarea:focus{outline:2px solid var(--accent);outline-offset:2px}

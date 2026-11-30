@@ -12,11 +12,11 @@
   <link rel="icon" href="assets/parallel.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=wide-layout-1">
   <link rel="stylesheet" href="motion.css?v=scroll-motion-1">
-  <link rel="stylesheet" href="features.css?v=showcase-2">
+  <link rel="stylesheet" href="features.css?v=reader-ux-5">
   <script src="theme.js?v=reader-ux-2"></script>
   <script src="site.js?v=showcase-2" defer></script>
   <script src="motion.js?v=scroll-motion-1" defer></script>
-  <script src="features.js?v=reader-ux-4" defer></script>
+  <script src="features.js?v=reader-ux-5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -86,7 +86,7 @@
     <section id="try-reading" tabindex="-1" class="try-reading container" aria-labelledby="try-title">
       <div class="section-heading"><div><p class="eyebrow">在线试读</p><h2 id="try-title">读一段论文，写一条批注。</h2></div><p>在中英选段上试用高亮、批注和问答。</p></div>
       <div class="reading-lab">
-        <div class="lab-topbar"><div class="sample-tabs" role="group" aria-label="选择论文选段"><button type="button" data-sample="fairness" aria-pressed="true">01 公平比较</button><button type="button" data-sample="methods" aria-pressed="false">02 比较什么</button><button type="button" data-sample="tradeoff" aria-pressed="false">03 读懂结论</button></div><button id="reset-sample" class="sample-text-button" type="button">重置 ↺</button></div>
+        <div class="lab-topbar"><div class="sample-tabs" role="group" aria-label="选择论文选段"><button type="button" data-sample="fairness" aria-pressed="true">01 公平比较</button><button type="button" data-sample="methods" aria-pressed="false">02 比较什么</button><button type="button" data-sample="tradeoff" aria-pressed="false">03 读懂结论</button></div><button id="reset-sample" class="sample-text-button" type="button">重置全部试读内容</button></div>
         <div class="lab-toolbar"><div class="view-switch" role="group" aria-label="阅读视图"><button type="button" data-reading-view="original" aria-pressed="false">原文</button><button type="button" data-reading-view="parallel" aria-pressed="true">对照</button><button type="button" data-reading-view="translation" aria-pressed="false">译文</button></div><form id="sample-search-form" class="sample-search" role="search"><label class="visually-hidden" for="sample-search">搜索三个选段的原文与译文</label><input id="sample-search" type="search" placeholder="查原文或译文" maxlength="100" autocomplete="off"><output id="search-count" aria-live="polite"></output><button id="previous-match" type="button" aria-label="上一个搜索结果" disabled>↑</button><button id="next-match" type="submit" aria-label="下一个搜索结果" disabled>↓</button></form></div>
         <div class="sample-workspace">
           <article class="sample-source" id="sample-source" tabindex="-1"><div class="sample-bar"><div class="sample-source-title"><strong lang="en">Leveling the Playing Field</strong><span id="sample-page">第 5 页</span></div><button id="annotate-sample" type="button" class="button primary" aria-controls="annotation-editor" disabled>给这段写批注</button></div>
@@ -142,6 +142,12 @@
       <details><summary>订阅如何开通？</summary><p>新账号完成邮箱验证后，自动获得 7 天全功能免费试用，全部会员软件功能均可使用。试用与会员一样，需要自配模型接口，模型 API 费用由对应服务商计费。试用结束后，可在软件内「订阅」页面查看基础版、Pro 与 MAX 权益，购买或兑换开通会员。</p></details>
     </div></section>
   </main>
+  <dialog id="reset-sample-dialog" aria-labelledby="reset-sample-title">
+    <form method="dialog"><h2 id="reset-sample-title">重置全部试读内容？</h2>
+      <p>三个选段中的高亮、批注、收藏和译文修改都会清除。可以先下载一份 Markdown 备份。</p>
+      <div class="editor-actions"><button class="button" value="cancel" autofocus>返回试读</button><button class="button primary" value="export">导出后重置</button><button class="sample-text-button" value="reset">直接重置</button></div>
+    </form>
+  </dialog>
   <footer class="site-footer container"><div class="footer-top"><a class="brand" href="#"><img src="assets/parallel.svg" width="32" height="32" alt=""><span>页间 <b>Parallel</b></span></a><p>让理解，在页间相遇。</p><a href="https://github.com/XIA-J-B/ParallelTranslation" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div><details id="attribution" class="attribution"><summary>演示素材与署名</summary><p>软件截图与交互选段使用离线教学论文 <a href="https://arxiv.org/abs/2506.17832v1" target="_blank" rel="noopener noreferrer"><cite>Leveling the Playing Field: Carefully Comparing Classical and Learned Controllers for Quadrotor Trajectory Tracking</cite></a>（2025），作者 Pratik Kunapuli、Jake Welde、Dinesh Jayaraman、Vijay Kumar，依 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 展示。中文译文与预置回答为 ParallelTranslation 项目的教学改编。首屏摘录取自该论文第 5 页，批注为教学示例。</p><p>标题字体使用 Noto Serif SC，依 SIL Open Font License 1.1 分发；<a href="assets/OFL.txt">查看字体许可</a>。</p></details><div class="footer-bottom"><span>ParallelTranslation · 为认真阅读而做</span><button class="motion-control" id="motion-toggle" type="button" aria-label="暂停网页动效" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="motion-pause" d="M5.5 4v8M10.5 4v8"/><path class="motion-play" d="m5 3 7 5-7 5Z"/></svg><span>暂停动效</span></button></div></footer>
   <div id="selection-popover" class="selection-popover" role="toolbar" aria-label="选中文字操作" hidden>
     <div class="selection-actions">
