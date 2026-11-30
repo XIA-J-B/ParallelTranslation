@@ -8,13 +8,13 @@
 
 <!-- release-notes:start -->
 
-## 最新版本 · [v0.1.84](https://github.com/XIA-J-B/ParallelTranslation/releases/tag/v0.1.84)
+## 最新版本 · [v0.1.85](https://github.com/XIA-J-B/ParallelTranslation/releases/tag/v0.1.85)
 
-在模型设置里来回切换 DeepSeek 官方 API 和 Command Code Go，现在会恢复各自的模型名称。如果旧配置在 DeepSeek 官方地址下显示了带斜杠的 Go 模型名，重新打开模型设置即可看到修正后的名称，确认后点「保存」生效。
+窄表格旁的正文现在能更准确地沿原版式绕排。即使表头与正文处在同一高度、表注比表格更宽，译文也能排在表格旁，并在表注下方接回整栏宽度。
 
-Command Code Go 的「账号与额度」面板可以点右上角 × 或按 Esc 关闭，直接回到模型设置。授权进行中可以在面板里取消登录，重新进入设置也能接着等待浏览器授权。
+有些段落已经译好，却因为译文里的行内公式标记多了一层转义，导出 PDF 时仍显示整段原文。现在，排版器能在逐一核对变量后排入译文，并保留原论文的数学字形。
 
-模型目录刷新失败时，仍可从上一次成功同步的列表中选择 Go 模型。
+已有译文的论文，更新后重新排版即可看到效果，无需重新翻译。公式仍有歧义或表格边界无法安全确认时，可在排版报告中查看保留原文的原因。
 
 [全部版本记录](https://github.com/XIA-J-B/ParallelTranslation/releases)
 
