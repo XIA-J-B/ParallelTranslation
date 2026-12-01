@@ -48,11 +48,11 @@
   <main id="main">
     <section class="hero container" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <a class="release-note" href="https://github.com/XIA-J-B/ParallelTranslation/releases/tag/v0.1.98" target="_blank" rel="noopener noreferrer"><span class="release-dot"></span><span>v<span data-release-version>0.1.98</span> · 版本更新</span><span aria-hidden="true">↗</span></a>
+        <a class="release-note" href="https://github.com/XIA-J-B/ParallelTranslation/releases/tag/v0.1.99" target="_blank" rel="noopener noreferrer"><span class="release-dot"></span><span>v<span data-release-version>0.1.99</span> · 版本更新</span><span aria-hidden="true">↗</span></a>
         <h1 id="hero-title"><span class="hero-line">原位对照读论文，</span><br><span class="hero-line">把思考留在<span class="title-accent">页旁</span>。</span></h1>
         <p class="hero-description">专为 Windows 打造的学术文献精读工作台。保留 PDF 与 Word 原有分栏、图表与矢量公式，支持页旁批注、循证 AI 助读与原生批注互通，让读英文论文像翻阅母语专著一样顺手。</p>
         <div class="hero-actions">
-          <a class="button primary large hero-download download-link" href="https://github.com/XIA-J-B/ParallelTranslation/releases/download/v0.1.98/ParallelTranslation-Setup-0.1.98-x64.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下载 Windows 版</a>
+          <a class="button primary large hero-download download-link" href="https://github.com/XIA-J-B/ParallelTranslation/releases/download/v0.1.99/ParallelTranslation-Setup-0.1.99-x64.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下载 Windows 版</a>
           <a class="button secondary large" href="#annotate-sample" data-start-annotation><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4zM8 8h8m-8 4h5"/></svg>在线试写批注</a>
         </div>
         <p class="hero-meta">适用 Windows 10 / 11 x64<span aria-hidden="true"> · </span>本地保存数据<span aria-hidden="true"> · </span>网页免配置试读</p>
@@ -351,20 +351,20 @@
             <h3>Windows 桌面版</h3>
             <p>Windows 10 / 11 · 64 位（x64）</p>
           </div>
-          <span class="version-tag">v<span data-release-version>0.1.98</span></span>
+          <span class="version-tag">v<span data-release-version>0.1.99</span></span>
         </div>
         <dl class="release-details">
           <div><dt>安装包大小</dt><dd data-release-size>194.9 MiB</dd></div>
           <div><dt>发布日期</dt><dd data-release-date>2026-12-01</dd></div>
         </dl>
-        <a class="button primary download-main download-link" href="https://github.com/XIA-J-B/ParallelTranslation/releases/download/v0.1.98/ParallelTranslation-Setup-0.1.98-x64.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下载安装包 <span>.exe</span></a>
+        <a class="button primary download-main download-link" href="https://github.com/XIA-J-B/ParallelTranslation/releases/download/v0.1.99/ParallelTranslation-Setup-0.1.99-x64.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下载安装包 <span>.exe</span></a>
         <p class="download-help">安装包由 GitHub Releases 分发，免装 Python。若系统缺少 WebView2，安装程序会自动联网补装。</p>
         <div class="release-links">
           <a href="https://github.com/XIA-J-B/ParallelTranslation/releases" target="_blank" rel="noopener noreferrer">所有版本与更新日志 ↗</a>
-          <a href="https://github.com/XIA-J-B/ParallelTranslation/releases/download/v0.1.98/checksums.json">校验清单 ↓</a>
+          <a href="https://github.com/XIA-J-B/ParallelTranslation/releases/download/v0.1.99/checksums.json">校验清单 ↓</a>
         </div>
-        <details class="release-summary"><summary>查看 0.1.98 更新内容</summary><p>修复使用思考模型执行“文章速读”时误报“模型返回内容过大，已显示的内容尚未完成”的问题。此前流式接口沿用了短引用问答的 2 MB 原始流字节上限，当思考模型流式输出较长的推理过程时容易触发误中断；现已放宽流式传输与全文速读正文上限，避免正常速读被提前截断，同时保留普通问答与历史记录兼容。</p></details>
-        <details class="checksum"><summary>查看 SHA-256 校验值</summary><code id="sha256">28283971a4dd8fb2ad80a2d4cbd1751a7a0711b4cfecaaf5766fd8e8dcec0cd0</code><button id="copy-checksum" type="button">复制校验值</button><span id="copy-status" role="status"></span></details>
+        <details class="release-summary"><summary>查看 0.1.99 更新内容</summary><p>修复 AI 助读流式输出时文字反复缩回和跳动的问题，并新增实时流式推送。现在普通问答、文章速读与深度分析均可平滑逐字显示，不再因出现数字、引号、公式或小标题而闪退重排；同时修复内置 Command Code Go 通道此前未能实时显示流式正文的问题。</p><p>增强引用文章内容提问时的上下文关联。在原文或译文里划选片段提问时，助读除了读取所在完整段落与前后邻段，还会自动补充文中提到的专有缩写、公式和图表定义，并避免多作者长表头截断摘要；直接复制粘贴论文原文或译文到输入框提问、或用中文询问译文里的专有术语，也会自动关联当前论文原文作答，译文引用不再误判无依据。</p><p>重构内置轻量阅读 Skill 并大幅加快深度分析与多轮追问速度。深度模式现在默认实时流式直出结构化卡片并自动重建原文引文，不再需要长时间等待同步审稿；如需逐条模型交叉复核，可点击回答下方的“深度核查证据”按需执行。已有历史对话、收藏笔记和 PDF 译文均完整保留，无需重新翻译。</p></details>
+        <details class="checksum"><summary>查看 SHA-256 校验值</summary><code id="sha256">a87c71679743f9d00ebb3515f82641992387055247fb677d20673f5657e28de0</code><button id="copy-checksum" type="button">复制校验值</button><span id="copy-status" role="status"></span></details>
       </div>
     </section>
 
