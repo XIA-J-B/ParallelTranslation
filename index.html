@@ -3,64 +3,80 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="页间 Parallel 是 Windows 上的论文对照阅读工具，支持 PDF 和 Word（.docx）。中英同步阅读，划选原句写页旁批注，从 AI 回答回到出处。可在网页上试写批注。">
-  <meta name="theme-color" content="#f4f1ea">
-  <meta property="og:title" content="页间 Parallel · 论文对照阅读与页旁批注">
-  <meta property="og:description" content="对着原文读译文，把想法写在句子旁。在浏览器试写第一条批注，或下载 Windows 桌面版。">
+  <meta name="description" content="页间 Parallel 是专为 Windows 打造的学术论文双语对照与精读工具。原位保留 PDF 与 Word 分栏、公式与图表，支持页旁批注、循证 AI 助读与原生批注互通。">
+  <meta name="theme-color" content="#f7f4ed">
+  <meta property="og:title" content="页间 Parallel · 学术论文双语对照与页旁批注">
+  <meta property="og:description" content="原位对照读论文，把思考留在页旁。可在浏览器免配置试读，或下载 Windows 桌面版。">
   <meta property="og:type" content="website">
-  <title>页间 Parallel · 论文对照阅读与页旁批注</title>
+  <title>页间 Parallel · 学术论文双语对照与页旁批注</title>
   <link rel="icon" href="assets/parallel.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=wide-layout-1">
-  <link rel="stylesheet" href="motion.css?v=scroll-motion-1">
-  <link rel="stylesheet" href="features.css?v=reader-ux-5">
-  <script src="theme.js?v=reader-ux-2"></script>
-  <script src="site.js?v=showcase-2" defer></script>
-  <script src="motion.js?v=scroll-motion-1" defer></script>
-  <script src="features.js?v=reader-ux-5" defer></script>
+  <link rel="stylesheet" href="styles.css?v=editorial-1">
+  <link rel="stylesheet" href="motion.css?v=editorial-1">
+  <link rel="stylesheet" href="features.css?v=editorial-1">
+  <script src="theme.js?v=editorial-1"></script>
+  <script src="site.js?v=editorial-1" defer></script>
+  <script src="motion.js?v=editorial-1" defer></script>
+  <script src="features.js?v=editorial-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
   <header class="site-header">
     <div class="nav-wrap">
-      <a class="brand" href="#" aria-label="页间 Parallel 首页"><img src="assets/parallel.svg" alt="" width="38" height="38"><span>页间 <b>Parallel</b></span></a>
+      <a class="brand" href="#" aria-label="页间 Parallel 首页">
+        <img src="assets/parallel.svg" alt="" width="34" height="34">
+        <span>页间 <b>Parallel</b></span>
+      </a>
       <button id="nav-toggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>目录
       </button>
       <nav id="site-navigation" class="desktop-nav" aria-label="主导航">
-        <a href="#experience">功能截图</a><a href="#try-reading">在线体验</a><a href="#start">开始使用</a><a href="#faq">常见问题</a>
+        <a href="#experience">界面一览</a>
+        <a href="#try-reading">在线试读</a>
+        <a href="#start">快速上手</a>
+        <a href="#faq">常见问题</a>
       </nav>
       <div class="nav-actions">
         <a class="github-nav" href="https://github.com/XIA-J-B/ParallelTranslation" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-        <button class="theme-toggle" id="theme-toggle" type="button" hidden aria-label="切换到深色主题" title="切换主题"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.2A8.7 8.7 0 0 1 10.8 3.4a8.7 8.7 0 1 0 9.8 9.8Z"/></svg></button>
-        <a class="button small primary" href="#download">下载<span class="desktop-only">桌面版</span> <span aria-hidden="true">↓</span></a>
+        <button class="theme-toggle" id="theme-toggle" type="button" hidden aria-label="切换到深色主题" title="切换主题">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 13.2A8.7 8.7 0 0 1 10.8 3.4a8.7 8.7 0 1 0 9.8 9.8Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.4M12 19.6V22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2 12h2.4M19.6 12H22M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/></svg>
+        </button>
+        <a class="button small primary" href="#download"><span>下载<span class="desktop-only">桌面版</span></span><span aria-hidden="true">↓</span></a>
       </div>
     </div>
   </header>
   <main id="main">
     <section class="hero container" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <a class="release-note" href="https://github.com/XIA-J-B/ParallelTranslation/releases/tag/v0.1.95" target="_blank" rel="noopener noreferrer"><span class="release-dot"></span> v<span data-release-version>0.1.95</span> · 版本更新 <span aria-hidden="true">↗</span></a>
-        <h1 id="hero-title"><span class="hero-line">对照读论文，</span><br><span class="hero-line">在<span class="title-accent">页旁</span>写批注。</span></h1>
+        <a class="release-note" href="https://github.com/XIA-J-B/ParallelTranslation/releases/tag/v0.1.95" target="_blank" rel="noopener noreferrer"><span class="release-dot"></span><span>v<span data-release-version>0.1.95</span> · 复杂公式重排更新</span><span aria-hidden="true">↗</span></a>
+        <h1 id="hero-title"><span class="hero-line">原位对照读论文，</span><br><span class="hero-line">把思考留在<span class="title-accent">页旁</span>。</span></h1>
+        <p class="hero-description">专为 Windows 打造的学术文献精读工作台。保留 PDF 与 Word 原有分栏、图表与矢量公式，支持页旁批注、循证 AI 助读与原生批注互通，让读英文论文像翻阅母语专著一样顺手。</p>
         <div class="hero-actions">
-          <a class="button primary large" href="#annotate-sample" data-start-annotation><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4zM8 8h8m-8 4h5"/></svg>试写一条批注</a>
-          <a class="button large hero-download download-link" href="https://github.com/XIA-J-B/ParallelTranslation/releases/download/v0.1.95/ParallelTranslation-Setup-0.1.95-x64.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下载 Windows 版</a>
+          <a class="button primary large hero-download download-link" href="https://github.com/XIA-J-B/ParallelTranslation/releases/download/v0.1.95/ParallelTranslation-Setup-0.1.95-x64.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下载 Windows 版</a>
+          <a class="button secondary large" href="#annotate-sample" data-start-annotation><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4zM8 8h8m-8 4h5"/></svg>在线试写批注</a>
         </div>
-        <p class="hero-meta">网页体验免配置<span aria-hidden="true"> · </span>桌面版适用 Windows 10 / 11 x64</p>
+        <p class="hero-meta">适用 Windows 10 / 11 x64<span aria-hidden="true"> · </span>本地保存数据<span aria-hidden="true"> · </span>网页免配置试读</p>
       </div>
       <figure class="reader-plate">
         <div class="plate-sheet">
-          <div class="plate-folio"><span>教学论文节选</span><span>第 5 页</span></div>
+          <div class="plate-folio"><span>教学论文节选 · arXiv 2506.17832</span><span>第 5 页</span></div>
           <p class="plate-title" lang="en">Leveling the Playing Field</p>
           <blockquote lang="en">Holding equal the <mark>optimization objective, data access, and future reference access</mark> is imperative to properly evaluate differences in controller synthesis approaches.</blockquote>
-          <div class="plate-translation"><span>中文速译</span><p>比较控制器之前，要先对齐优化目标、数据访问和未来参考信息。</p></div>
+          <div class="plate-translation"><span>中文对照</span><p>比较控制器之前，必须先对齐优化目标、数据获取范围与未来参考信息。</p></div>
         </div>
-        <div class="plate-note"><span class="plate-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4zM8 8h8m-8 4h5"/></svg>页旁批注</span><p>比较结果之前，先看两种方法拿到的信息是否相同。</p></div>
-        <figcaption><span>选段与批注示意</span><a href="#tab-annotations">查看真实界面 <span aria-hidden="true">↗</span></a></figcaption>
+        <div class="plate-note"><span class="plate-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4zM8 8h8m-8 4h5"/></svg>页旁批注</span><p>对比实验结果前，先核对两种方法拿到的输入条件是否真正对称。</p></div>
+        <figcaption><span>原位高亮与页旁批注示意</span><a href="#tab-annotations">查看真实软件界面 <span aria-hidden="true">↗</span></a></figcaption>
       </figure>
     </section>
+
     <section id="experience" tabindex="-1" class="experience container" aria-labelledby="experience-title">
       <div class="showcase-navigation">
-        <div class="section-heading"><h2 id="experience-title">看看实际阅读界面</h2></div>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">真实工作台</p>
+            <h2 id="experience-title">为深度精读而打磨的界面</h2>
+          </div>
+        </div>
         <nav class="showcase-tabs" aria-label="探索软件功能">
           <a id="tab-reader" href="assets/reader-light.png?v=release-0.1.19" data-showcase="reader">双语对照</a>
           <a id="tab-annotations" href="assets/annotations-light.png?v=release-0.1.19" data-showcase="annotations">高亮与批注</a>
@@ -70,85 +86,339 @@
         </nav>
       </div>
       <div id="showcase-panel">
-      <div class="showcase-summary"><div><h3 id="showcase-title">对着原文读译文</h3><p id="showcase-description">点击段落，两侧一起定位。翻译运行时，可以先读已完成的部分。</p></div><a class="try-selection-link" id="showcase-try" href="#try-reading">试读一段 <span aria-hidden="true">↓</span></a></div>
-      <div class="workbench" data-feature="reader">
-        <div class="window-bar"><div class="window-brand"><img src="assets/parallel.svg" width="22" height="22" alt=""><span>页间 Parallel</span></div><span class="window-note">真实软件界面 · 离线教学示例</span><div class="preview-themes" role="group" aria-label="界面截图主题" hidden><button type="button" data-preview-theme="light" aria-pressed="true">浅色</button><button type="button" data-preview-theme="dark" aria-pressed="false">深色</button></div></div>
-        <a class="screenshot-button" id="open-preview" href="assets/reader-light.png?v=release-0.1.19" aria-label="查看双语对照完整截图">
-          <picture id="preview-picture" hidden><img id="reader-preview" width="1600" height="1000" alt=""></picture>
-          <noscript><picture><img src="assets/reader-light.png?v=release-0.1.19" width="1600" height="1000" alt="左侧为英文原文，右侧为中文译文，两栏显示同一篇论文。"></picture></noscript>
-          <span id="preview-status" role="status" hidden></span>
-          <span class="enlarge-label">查看完整截图 <span aria-hidden="true">↗</span></span>
-        </a>
-      </div>
-      <div class="preview-caption"><a href="#attribution">示例论文与署名 <span aria-hidden="true">↓</span></a></div>
+        <div class="showcase-summary">
+          <div>
+            <h3 id="showcase-title">原文与译文并排，点击段落即刻对齐</h3>
+            <p id="showcase-description">完整保留论文原始分栏、公式与图表脉络。翻译流式推进，无需等整篇跑完即可开始精读。</p>
+          </div>
+          <a class="try-selection-link" id="showcase-try" href="#try-reading">试读一段 <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="workbench" data-feature="reader">
+          <div class="window-bar">
+            <div class="window-brand">
+              <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <img src="assets/parallel.svg" width="20" height="20" alt="">
+              <span>页间 Parallel</span>
+            </div>
+            <span class="window-note">真实软件截图 · 离线教学论文</span>
+            <div class="preview-themes" role="group" aria-label="界面截图主题" hidden>
+              <button type="button" data-preview-theme="light" aria-pressed="true">浅色</button>
+              <button type="button" data-preview-theme="dark" aria-pressed="false">深色</button>
+            </div>
+          </div>
+          <a class="screenshot-button" id="open-preview" href="assets/reader-light.png?v=release-0.1.19" aria-label="查看双语对照完整截图">
+            <picture id="preview-picture" hidden><img id="reader-preview" width="1600" height="1000" alt=""></picture>
+            <noscript><picture><img src="assets/reader-light.png?v=release-0.1.19" width="1600" height="1000" alt="左侧为英文原文，右侧为中文译文，两栏显示同一篇论文。"></picture></noscript>
+            <span id="preview-status" role="status" hidden></span>
+            <span class="enlarge-label">查看完整截图 <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+        <div class="preview-caption"><a href="#attribution">示例论文与署名 <span aria-hidden="true">↓</span></a></div>
       </div>
     </section>
+
     <section id="try-reading" tabindex="-1" class="try-reading container" aria-labelledby="try-title">
-      <div class="section-heading"><div><p class="eyebrow">在线试读</p><h2 id="try-title">读一段论文，写一条批注。</h2></div><p>在中英选段上试用高亮、批注和问答。</p></div>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">在线交互试读</p>
+          <h2 id="try-title">不用安装，现在就试读一段。</h2>
+        </div>
+        <p>在真实论文选段上划选文字，试用五色高亮、页旁批注、译文编辑与循证问答。</p>
+      </div>
       <div class="reading-lab">
-        <div class="lab-topbar"><div class="sample-tabs" role="group" aria-label="选择论文选段"><button type="button" data-sample="fairness" aria-pressed="true">01 公平比较</button><button type="button" data-sample="methods" aria-pressed="false">02 比较什么</button><button type="button" data-sample="tradeoff" aria-pressed="false">03 读懂结论</button></div><button id="reset-sample" class="sample-text-button" type="button">重置全部试读内容</button></div>
-        <div class="lab-toolbar"><div class="view-switch" role="group" aria-label="阅读视图"><button type="button" data-reading-view="original" aria-pressed="false">原文</button><button type="button" data-reading-view="parallel" aria-pressed="true">对照</button><button type="button" data-reading-view="translation" aria-pressed="false">译文</button></div><form id="sample-search-form" class="sample-search" role="search"><label class="visually-hidden" for="sample-search">搜索三个选段的原文与译文</label><input id="sample-search" type="search" placeholder="查原文或译文" maxlength="100" autocomplete="off"><output id="search-count" aria-live="polite"></output><button id="previous-match" type="button" aria-label="上一个搜索结果" disabled>↑</button><button id="next-match" type="submit" aria-label="下一个搜索结果" disabled>↓</button></form></div>
+        <div class="lab-topbar">
+          <div class="sample-tabs" role="group" aria-label="选择论文选段">
+            <button type="button" data-sample="fairness" aria-pressed="true">01 公平比较</button>
+            <button type="button" data-sample="methods" aria-pressed="false">02 比较什么</button>
+            <button type="button" data-sample="tradeoff" aria-pressed="false">03 读懂结论</button>
+          </div>
+          <button id="reset-sample" class="sample-text-button" type="button">重置全部试读内容</button>
+        </div>
+        <div class="lab-toolbar">
+          <div class="view-switch" role="group" aria-label="阅读视图">
+            <button type="button" data-reading-view="original" aria-pressed="false">原文</button>
+            <button type="button" data-reading-view="parallel" aria-pressed="true">对照</button>
+            <button type="button" data-reading-view="translation" aria-pressed="false">译文</button>
+          </div>
+          <form id="sample-search-form" class="sample-search" role="search">
+            <label class="visually-hidden" for="sample-search">搜索三个选段的原文与译文</label>
+            <input id="sample-search" type="search" placeholder="搜索原文或译文关键词…" maxlength="100" autocomplete="off">
+            <output id="search-count" aria-live="polite"></output>
+            <button id="previous-match" type="button" aria-label="上一个搜索结果" disabled>↑</button>
+            <button id="next-match" type="submit" aria-label="下一个搜索结果" disabled>↓</button>
+          </form>
+        </div>
         <div class="sample-workspace">
-          <article class="sample-source" id="sample-source" tabindex="-1"><div class="sample-bar"><div class="sample-source-title"><strong lang="en">Leveling the Playing Field</strong><span id="sample-page">第 5 页</span></div><button id="annotate-sample" type="button" class="button primary" aria-controls="annotation-editor" disabled>给这段写批注</button></div>
-            <noscript><p class="selection-hint">你可以直接阅读下面的中英选段。开启 JavaScript 后即可写批注、搜索或体验问答。</p></noscript>
-            <p class="selection-hint" id="selection-hint">选中文字，选颜色后点「高亮」。点击已高亮的文字，可换色或点「取消高亮」。<kbd>Shift + 方向键选字，Tab 进入工具</kbd></p>
-            <div id="original-pane" class="reading-pane"><span class="pane-label">原文</span><blockquote id="sample-quote" data-selectable="original" tabindex="0" lang="en" aria-label="可选择的原文">Holding equal the optimization objective, data access, and future reference access is imperative to properly evaluate differences in controller synthesis approaches.</blockquote></div>
-            <div id="translation-pane" class="reading-pane"><div class="translation-heading"><span class="pane-label">中文速译</span><button id="edit-translation" type="button" class="sample-text-button" aria-expanded="false" aria-controls="translation-editor">编辑译文 ✎</button></div><p id="sample-translation" data-selectable="translation" tabindex="0" aria-label="可选择的中文译文">比较控制器之前，要先对齐优化目标、数据访问和未来参考信息。</p><form id="translation-editor" hidden><label class="visually-hidden" for="translation-input">修改这段译文</label><textarea id="translation-input" rows="3" maxlength="1500" required></textarea><div class="editor-actions"><button type="submit" class="sample-citation">保存修改</button><button id="cancel-translation" type="button" class="sample-text-button">取消</button><button id="restore-translation" type="button" class="sample-text-button">恢复示例</button></div></form></div>
-            <div class="sample-source-actions"><button id="explain-sample" type="button" class="sample-citation">解释这一段</button><button id="select-example" type="button" class="sample-text-button">选中整段</button></div><p class="sample-source-credit">真实论文选段 · 中文为教学归纳 · CC BY 4.0</p>
-          </article>
-          <aside class="sample-assistant" aria-label="助读、批注与笔记"><div class="assistant-tabs" role="tablist" aria-label="阅读工具"><button id="tool-marks" type="button" role="tab" data-tool="marks" aria-selected="true" aria-controls="panel-marks">批注 <span id="mark-count">0</span></button><button id="tool-ask" type="button" role="tab" data-tool="ask" aria-selected="false" aria-controls="panel-ask" tabindex="-1">助读</button><button id="tool-notes" type="button" role="tab" data-tool="notes" aria-selected="false" aria-controls="panel-notes" tabindex="-1">笔记 <span id="note-count">0</span></button></div>
-            <div id="panel-ask" role="tabpanel" aria-labelledby="tool-ask" hidden><div id="sample-reference" class="sample-reference" hidden><div><span>带着选段提问</span><button id="clear-reference" type="button" aria-label="移除引用">×</button></div><blockquote id="reference-text"></blockquote></div><p class="question-label">试着问</p><div id="sample-questions" class="question-chips"></div><div id="sample-empty"><p>选一个问题，查看这段的教学解释。</p></div><div id="sample-answer" hidden><p id="sample-question" class="sample-question"></p><h3 id="sample-answer-title"></h3><div id="answer-conditions" class="answer-conditions"></div><p id="sample-answer-copy" class="sample-answer-copy"></p><small class="answer-disclosure">选段所在段落的预置解释</small><div class="sample-answer-actions"><button id="sample-citation" type="button" class="sample-citation">↗ 查原文</button><button id="save-sample" type="button" class="sample-text-button">☆ 收藏这条理解</button></div></div></div>
-            <div id="panel-marks" role="tabpanel" aria-labelledby="tool-marks">
-              <section id="annotation-editor" class="sample-comment annotation-editor" aria-label="页旁批注编辑器" hidden><form id="annotation-form"><header class="sample-comment-header"><span class="sample-comment-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></span><strong>我</strong><small>草稿</small><button id="annotation-return" type="button" class="sample-text-button">回到选段 ↗</button></header><p id="annotation-context"></p><label class="visually-hidden" for="sample-annotation-input">批注内容</label><textarea id="sample-annotation-input" aria-describedby="annotation-return" rows="3" maxlength="1000" placeholder="写下你的想法…" required></textarea><div class="editor-actions"><button id="cancel-annotation" type="button" class="sample-text-button">取消</button><button type="submit" class="button primary">保存批注</button></div></form></section>
-              <div id="sample-mark-list" class="sample-shelf"></div>
-              <div id="marks-empty" class="marks-empty"><h3>这篇论文还没有批注</h3><p>把疑问或想核对的条件记在选段旁，之后可以从批注回到对应文字。</p><button id="start-annotation" type="button" class="sample-citation" aria-controls="annotation-editor">写第一条批注</button></div>
+          <article class="sample-source" id="sample-source" tabindex="-1">
+            <div class="sample-bar">
+              <div class="sample-source-title">
+                <strong lang="en">Leveling the Playing Field</strong>
+                <span id="sample-page">第 5 页</span>
+              </div>
+              <button id="annotate-sample" type="button" class="button primary" aria-controls="annotation-editor" disabled>给这段写批注</button>
             </div>
-            <div id="panel-notes" role="tabpanel" aria-labelledby="tool-notes" hidden><p class="shelf-intro">读懂一条，就留下一条。</p><div id="sample-note-list" class="sample-shelf"></div><p id="notes-empty" class="shelf-empty">在助读回答下点“收藏”，保留理解与出处。</p><button id="export-sample" type="button" class="button primary" disabled>导出阅读笔记 ↓</button></div>
+            <noscript><p class="selection-hint">你可以直接阅读下面的中英选段。开启 JavaScript 后即可写批注、搜索或体验问答。</p></noscript>
+            <p class="selection-hint" id="selection-hint">划选任意文字即可高亮或批注；点击已有高亮可换色或取消。<kbd>Shift + 方向键选字 · Tab 进入工具</kbd></p>
+            <div id="original-pane" class="reading-pane">
+              <span class="pane-label">英文原文</span>
+              <blockquote id="sample-quote" data-selectable="original" tabindex="0" lang="en" aria-label="可选择的原文">Holding equal the optimization objective, data access, and future reference access is imperative to properly evaluate differences in controller synthesis approaches.</blockquote>
+            </div>
+            <div id="translation-pane" class="reading-pane">
+              <div class="translation-heading">
+                <span class="pane-label">中文对照</span>
+                <button id="edit-translation" type="button" class="sample-text-button" aria-expanded="false" aria-controls="translation-editor">编辑译文 ✎</button>
+              </div>
+              <p id="sample-translation" data-selectable="translation" tabindex="0" aria-label="可选择的中文译文">比较控制器之前，要先对齐优化目标、数据访问和未来参考信息。</p>
+              <form id="translation-editor" hidden>
+                <label class="visually-hidden" for="translation-input">修改这段译文</label>
+                <textarea id="translation-input" rows="3" maxlength="1500" required></textarea>
+                <div class="editor-actions">
+                  <button type="submit" class="sample-citation">保存修改</button>
+                  <button id="cancel-translation" type="button" class="sample-text-button">取消</button>
+                  <button id="restore-translation" type="button" class="sample-text-button">恢复示例</button>
+                </div>
+              </form>
+            </div>
+            <div class="sample-source-actions">
+              <button id="explain-sample" type="button" class="sample-citation">解释这一段</button>
+              <button id="select-example" type="button" class="sample-text-button">选中整段</button>
+            </div>
+            <p class="sample-source-credit">真实论文选段 · 中文为离线教学归纳 · CC BY 4.0（不调用外部模型）</p>
+          </article>
+          <aside class="sample-assistant" aria-label="助读、批注与笔记">
+            <div class="assistant-tabs" role="tablist" aria-label="阅读工具">
+              <button id="tool-marks" type="button" role="tab" data-tool="marks" aria-selected="true" aria-controls="panel-marks">批注 <span id="mark-count">0</span></button>
+              <button id="tool-ask" type="button" role="tab" data-tool="ask" aria-selected="false" aria-controls="panel-ask" tabindex="-1">助读</button>
+              <button id="tool-notes" type="button" role="tab" data-tool="notes" aria-selected="false" aria-controls="panel-notes" tabindex="-1">笔记 <span id="note-count">0</span></button>
+            </div>
+            <div id="panel-ask" role="tabpanel" aria-labelledby="tool-ask" hidden>
+              <div id="sample-reference" class="sample-reference" hidden>
+                <div><span>带着选段提问</span><button id="clear-reference" type="button" aria-label="移除引用">×</button></div>
+                <blockquote id="reference-text"></blockquote>
+              </div>
+              <p class="question-label">点一个问题，查看这段的离线教学解析</p>
+              <div id="sample-questions" class="question-chips"></div>
+              <div id="sample-empty"><p>选择一个预设问题，体验带出处定位的循证解答。</p></div>
+              <div id="sample-answer" hidden>
+                <p id="sample-question" class="sample-question"></p>
+                <h3 id="sample-answer-title"></h3>
+                <div id="answer-conditions" class="answer-conditions"></div>
+                <p id="sample-answer-copy" class="sample-answer-copy"></p>
+                <small class="answer-disclosure">选段所在段落的离线教学解析</small>
+                <div class="sample-answer-actions">
+                  <button id="sample-citation" type="button" class="sample-citation">↗ 查原文</button>
+                  <button id="save-sample" type="button" class="sample-text-button">☆ 收藏这条理解</button>
+                </div>
+              </div>
+            </div>
+            <div id="panel-marks" role="tabpanel" aria-labelledby="tool-marks">
+              <section id="annotation-editor" class="sample-comment annotation-editor" aria-label="页旁批注编辑器" hidden>
+                <form id="annotation-form">
+                  <header class="sample-comment-header">
+                    <span class="sample-comment-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></span>
+                    <strong>我</strong>
+                    <small>草稿</small>
+                    <button id="annotation-return" type="button" class="sample-text-button">回到选段 ↗</button>
+                  </header>
+                  <p id="annotation-context"></p>
+                  <label class="visually-hidden" for="sample-annotation-input">批注内容</label>
+                  <textarea id="sample-annotation-input" aria-describedby="annotation-return" rows="3" maxlength="1000" placeholder="写下你的疑问、核对条件或批注…" required></textarea>
+                  <div class="editor-actions">
+                    <button id="cancel-annotation" type="button" class="sample-text-button">取消</button>
+                    <button type="submit" class="button primary">保存批注</button>
+                  </div>
+                </form>
+              </section>
+              <div id="sample-mark-list" class="sample-shelf"></div>
+              <div id="marks-empty" class="marks-empty">
+                <h3>还没有写下批注</h3>
+                <p>把读论文时的疑问、实验前提或灵感记在选段旁，之后随时点页码回跳对应文字。</p>
+                <button id="start-annotation" type="button" class="sample-citation" aria-controls="annotation-editor">写第一条批注</button>
+              </div>
+            </div>
+            <div id="panel-notes" role="tabpanel" aria-labelledby="tool-notes" hidden>
+              <p class="shelf-intro">读懂一条，就留下一条。</p>
+              <div id="sample-note-list" class="sample-shelf"></div>
+              <p id="notes-empty" class="shelf-empty">在助读回答下点“收藏”，把关键理解与原文出处一起存下来。</p>
+              <button id="export-sample" type="button" class="button primary" disabled>导出阅读笔记 ↓</button>
+            </div>
             <p id="sample-status" class="sample-status" role="status" aria-live="polite"></p>
           </aside>
         </div>
       </div>
     </section>
-    <section class="capabilities container" aria-labelledby="capabilities-title"><div class="section-heading"><div><p class="eyebrow">桌面工具</p><h2 id="capabilities-title">从准备术语到导出译稿</h2></div></div>
+
+    <section class="capabilities container" aria-labelledby="capabilities-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">核心工作流</p>
+          <h2 id="capabilities-title">从锁定术语到交付批注稿</h2>
+        </div>
+        <p>围绕真实科研精读习惯设计的六项桌面能力，少折腾格式，多留时间给思考。</p>
+      </div>
       <div class="capability-grid">
-        <article class="capability-card"><div class="capability-icon" aria-hidden="true">术</div><h3>术语，由你定。</h3><p>先统一名词，再开始翻译。</p><div class="capability-example term-example"><span>trajectory tracking</span><span>↳ 轨迹跟踪</span></div></article>
-        <article class="capability-card"><div class="capability-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></div><h3>接入自己的 AI。</h3><p>跟着接入教程，配置你的模型接口。</p><div class="capability-example"><span class="capability-tag">OpenAI 兼容接口</span></div></article>
-        <article class="capability-card"><div class="capability-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg></div><h3>想找哪句，直接搜。</h3><p>查原文，也查已保存的译文。</p><div class="capability-example search-example"><span>原文 + 译文</span><kbd>Ctrl F</kbd></div></article>
-        <article class="capability-card"><div class="capability-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><h3>重点，随手标记。</h3><p>原文在眼前，批注写在页旁。</p><div class="capability-example marker-example" aria-hidden="true"><i style="--swatch:#f3da92"></i><i style="--swatch:#b4dfb1"></i><i style="--swatch:#b9d5f5"></i><i style="--swatch:#f2bed0"></i><i style="--swatch:#d5c2f0"></i><span>页旁批注</span></div></article>
-        <article class="capability-card"><div class="capability-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m15 4 5 5M4 20l2-6L17 3l4 4L10 18z"/></svg></div><h3>改一句，不重来。</h3><p>逐段修订或重译，保存你的表达。</p><div class="capability-example"><span class="capability-tag">编辑译文</span><span class="capability-tag">重新翻译</span></div></article>
-        <article class="capability-card"><div class="capability-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg></div><h3>成果，随时带走。</h3><p>导出译文 PDF 与对照 Markdown。</p><div class="capability-example"><span class="file-chip">PDF</span><span class="file-chip">MD</span></div></article>
+        <article class="capability-card">
+          <div class="capability-icon" aria-hidden="true">术</div>
+          <h3>术语先行锁定</h3>
+          <p>翻译前先统一学科专有名词与译法，确保整篇论文概念前后一致，告别词不达意。</p>
+          <div class="capability-example term-example"><span>trajectory tracking</span><span>↳ 轨迹跟踪</span></div>
+        </article>
+        <article class="capability-card">
+          <div class="capability-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></div>
+          <h3>自配模型接口</h3>
+          <p>支持主流 OpenAI 兼容接口与自定义 HTTP Agent，内置接入教程与测试，费用直付服务商。</p>
+          <div class="capability-example"><span class="capability-tag">OpenAI 兼容</span><span class="capability-tag">自定义 Agent</span></div>
+        </article>
+        <article class="capability-card">
+          <div class="capability-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg></div>
+          <h3>中英全文秒搜</h3>
+          <p>同时检索英文原文与已保存译文，快速定位核心论断、实验参数与引文位置。</p>
+          <div class="capability-example search-example"><span>原文 + 译文</span><kbd>Ctrl F</kbd></div>
+        </article>
+        <article class="capability-card">
+          <div class="capability-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div>
+          <h3>五色高亮与页旁批注</h3>
+          <p>划选文字顺手标色或记笔记，正文始终清晰可读，点击卡片即可精准回跳原句。</p>
+          <div class="capability-example marker-example" aria-hidden="true"><i style="--swatch:#f3da92"></i><i style="--swatch:#b4dfb1"></i><i style="--swatch:#b9d5f5"></i><i style="--swatch:#f2bed0"></i><i style="--swatch:#d5c2f0"></i><span>页旁批注</span></div>
+        </article>
+        <article class="capability-card">
+          <div class="capability-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m15 4 5 5M4 20l2-6L17 3l4 4L10 18z"/></svg></div>
+          <h3>逐段精修，按需重译</h3>
+          <p>遇到不满意的句子可就地润色，或只重新翻译单个段落，保留你的表达与历史批注。</p>
+          <div class="capability-example"><span class="capability-tag">就地修订</span><span class="capability-tag">单段重译</span></div>
+        </article>
+        <article class="capability-card">
+          <div class="capability-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg></div>
+          <h3>多格式导出与批注互通</h3>
+          <p>导出译文 PDF、Markdown 及带原生审阅批注的 Word，同事批阅后拖回即可合并。</p>
+          <div class="capability-example"><span class="file-chip">PDF</span><span class="file-chip">DOCX</span><span class="file-chip">MD</span></div>
+        </article>
       </div>
     </section>
-    <section class="reading-note container" aria-labelledby="layout-title"><div class="note-seal" aria-hidden="true">页<br>间</div><div><p class="eyebrow">图表、公式与分栏</p><h2 id="layout-title">复杂版式怎样处理？</h2><p>排版会尽可能保留原论文的线索。遇到无法可靠重排的图表、公式或文字区域，软件保留原文并提示原因。</p></div></section>
+
+    <section class="reading-note container" aria-labelledby="layout-title">
+      <div class="note-seal" aria-hidden="true">页<br>间</div>
+      <div>
+        <p class="eyebrow">复杂版式、公式与扫描件保护</p>
+        <h2 id="layout-title">宁可保守留白，也绝不破坏原意。</h2>
+        <p>学术论文常见多栏排布、跨块行内公式、表格与扫描页。页间优先原位搬运原生矢量公式并支持扫描正文识别；若遇到物理空间不足或底层硬耦合区域，软件保守保留完整原文并写明原因，绝不以丢字或遮挡图表换取虚假重排。</p>
+      </div>
+    </section>
+
     <section id="start" tabindex="-1" class="start container" aria-labelledby="start-title">
-      <div class="section-heading"><div><p class="eyebrow">开始使用</p><h2 id="start-title">第一次打开页间</h2></div></div>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">快速上手</p>
+          <h2 id="start-title">三步开启你的文献精读</h2>
+        </div>
+        <p>装好即可先用离线示例熟悉全部操作，再按需接入自己的模型接口。</p>
+      </div>
       <ol class="steps">
-        <li><span class="step-index">01</span><h3>安装桌面版</h3><p>在 Windows 电脑上<a href="#download">下载安装包</a>，双击运行。</p></li>
-        <li><span class="step-index">02</span><h3>先读离线示例</h3><p>跟着六步引导体验对照、提问和批注。这一步无需配置模型。</p></li>
-        <li><span class="step-index">03</span><h3>翻译自己的论文</h3><p>按接入教程填写模型接口与密钥，再导入 PDF 或 Word（.docx），确认语言和术语后开始翻译。</p></li>
+        <li>
+          <span class="step-index">01</span>
+          <h3>安装 Windows 桌面版</h3>
+          <p><a href="#download">下载 64 位安装包</a>并双击运行，无需另装 Python 环境。</p>
+        </li>
+        <li>
+          <span class="step-index">02</span>
+          <h3>零配置试读离线示例</h3>
+          <p>内置教学论文与六步引导，不填 API 密钥即可体验双语对齐、批注与助读。</p>
+        </li>
+        <li>
+          <span class="step-index">03</span>
+          <h3>接入模型，精读自己的论文</h3>
+          <p>按内置教程填入模型接口与密钥，拖入 PDF 或 Word（.docx），确认术语即可开始翻译。</p>
+        </li>
       </ol>
     </section>
+
     <section id="download" tabindex="-1" class="download-section container" aria-labelledby="download-title">
-      <div class="download-intro"><p class="eyebrow">桌面版下载</p><h2 id="download-title">下载页间 Parallel</h2><p>原文、译文与阅读笔记保存在本机。翻译和 AI 助读使用你配置的模型服务。</p><a class="download-github" href="https://github.com/XIA-J-B/ParallelTranslation" target="_blank" rel="noopener noreferrer">GitHub 项目主页 <span aria-hidden="true">↗</span></a></div>
-      <div class="download-card"><div class="download-platform"><svg class="windows-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 4 8-1v8H2zm10-1.3 10-1.4V11H12zM2 13h8v8l-8-1zm10 0h10v9.7l-10-1.4z"/></svg><div><h3>Windows 桌面版</h3><p>Windows 10 / 11 · 64 位（x64）</p></div><span class="version-tag">v<span data-release-version>0.1.95</span></span></div><dl class="release-details"><div><dt>安装包大小</dt><dd data-release-size>194.8 MiB</dd></div><div><dt>发布日期</dt><dd data-release-date>2026-12-01</dd></div></dl><a class="button primary download-main download-link" href="https://github.com/XIA-J-B/ParallelTranslation/releases/download/v0.1.95/ParallelTranslation-Setup-0.1.95-x64.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下载安装包 <span>.exe</span></a><p class="download-help">安装包由 GitHub Releases 提供。无需另装 Python。若缺少 WebView2，安装程序会联网补装。</p><div class="release-links"><a href="https://github.com/XIA-J-B/ParallelTranslation/releases" target="_blank" rel="noopener noreferrer">所有版本与更新日志 ↗</a><a href="https://github.com/XIA-J-B/ParallelTranslation/releases/download/v0.1.95/checksums.json">校验清单 ↓</a></div><details class="release-summary"><summary>查看 0.1.95 更新内容</summary><p>打通了跨多块碎裂的复杂行内公式段落全中文混排。以前包含嵌套根号分式、大括号定界符、多层上下标或证明末尾证毕方块（□）的段落，常会因公式被拆成多个片段而整段保留英文，或导致部分括号丢失；现在排版会完整缝合并原位搬运原生矢量公式，同时保留证毕方块不受遮挡，并自动识别附录与小节标题避免误吸上方公式符号。</p><p>新增带符号守恒校验的公式兜底重绘与逐行智能净空。当个别陌生公式无法直接匹配原文片段时，系统会先核对算符、变量与数值完全一致，再用离线矢量公式引擎补齐排入，避免因单处未见过的公式导致整段回退；含深下标或行内分式的段落仅在实际相碰的行间精确撑开间距，短公式句也会保持正常正文字号与原尺寸公式，不再缩成小字或压扁。</p><p>修复了带交叉引用或文献跳转链接的纯文字段落在紧邻展示公式时误触发回退的问题，并拦截了公式中间误混中文的异常译文片段。升级后重新打开已有论文会自动按新版引擎刷新缓存；此前因跨块复杂公式而整段保留英文的段落，重新翻译对应段落后即可生效。若原 PDF 底层文本流与下方独立公式硬耦合，或页面物理空间确实不足，仍会保守保留完整原文以免破坏公式。</p></details><details class="checksum"><summary>查看 SHA-256 校验值</summary><code id="sha256">362a9cb266874c2ce9aa60c4c5447d9eb9314457bbb2ad104b9173012f147edc</code><button id="copy-checksum" type="button">复制校验值</button><span id="copy-status" role="status"></span></details></div></section>
-    <section id="faq" tabindex="-1" class="faq container" aria-labelledby="faq-title"><div><h2 id="faq-title">常见问题</h2><p>更多使用说明与版本动态，<br>可在 <a href="https://github.com/XIA-J-B/ParallelTranslation#readme" target="_blank" rel="noopener noreferrer">GitHub 项目主页 ↗</a> 查看。</p></div><div class="faq-list">
-      <details><summary>需要自己配置 AI 吗？</summary><p>需要。论文翻译、文章速读和问答使用你配置的模型接口，支持 OpenAI 兼容的 Chat Completions 接口，也可配置自定义 HTTP JSON Agent。设置窗口提供接入教程和连接测试。模型调用费用由对应服务商计费。离线教学无需配置模型。</p></details>
-      <details><summary>论文和笔记保存在哪里？</summary><p>导入的 PDF 或 DOCX、译文和笔记保存在本机。Windows 桌面版默认使用 %LOCALAPPDATA%\ParallelTranslation。执行翻译或助读时，所需文本、问题与必要的页面图像会发送到你配置的模型服务。</p></details>
-      <details><summary>适合哪些 PDF？扫描件可以吗？</summary><p>支持文字 PDF，以及扫描版、文字转轮廓版和混合页面，单个文件不超过 50 MB、300 页。扫描页会识别正文，按原栏回排译文。段末可确认的网址保留在原位。图片、表格、公式及上下标周围只排入能可靠识别的正文。识别不清的区域保留原文，OCR 字符仍需核对。</p></details>
-      <details><summary>批注怎样使用？可以改署名吗？</summary><p>选中文字后点「批注」，在页旁直接写下想法，正文保持可见。卡片显示头像、用户名、时间与内容，点击编号回到原文。「个人主页 → 我的账户」可修改用户名与头像；历史批注保留创建时的署名。批注与草稿保存在本机，已保存的批注可以随 Word 或 PDF 文件分享。<a href="#annotate-sample" data-start-annotation>在线试写一条批注 ↗</a></p></details>
-      <details><summary>怎样和同事交换 Word 或 PDF 批注？</summary><p>在阅读器右上角点「导出」，选择 Word（.docx）或 PDF。Word 可在「审阅」中查看选区、作者和回复，继续批注或解决讨论。PDF 的高亮、便笺和回复可在支持批注的 PDF 阅读器里查看。将带批注的 DOCX 或 PDF 拖回首页，即可打开为新文档。识别到对应原论文时，也可以只合并批注。首页可直接打开 Word 制作的 DOCX，无须安装 Office。阅读中按 Ctrl+F（⌘F）可全文查找。</p></details>
-      <details><summary>支持 macOS、Linux 或 Windows ARM 吗？</summary><p>目前提供 Windows 10 / 11 x64 安装包，尚未提供 macOS、Linux 和 ARM64 的桌面安装包。后续平台支持请关注 GitHub 发布页。</p></details>
-      <details><summary>如何更新？关闭窗口后还会继续翻译吗？</summary><p>软件进入工作台后自动检查更新，运行中每小时检查一次，收起到托盘时也会检查并自动下载；成功检查后一小时内不重复。下载完成会轻提示，点击「安装并重启」后才保存当前任务并升级。下载可暂停续传，重启软件后可继续；新包下载失败会保留已有安装包。也可随时手动检查，或从本页下载后覆盖安装，升级默认保留本地数据。关闭窗口默认收起到系统托盘，后台任务继续运行；完全退出请使用托盘菜单。</p></details>
-      <details><summary>订阅如何开通？</summary><p>新账号完成邮箱验证后，自动获得 7 天全功能免费试用，全部会员软件功能均可使用。试用与会员一样，需要自配模型接口，模型 API 费用由对应服务商计费。试用结束后，可在软件内「订阅」页面查看基础版、Pro 与 MAX 权益，购买或兑换开通会员。</p></details>
-    </div></section>
+      <div class="download-intro">
+        <p class="eyebrow">Windows 桌面客户端</p>
+        <h2 id="download-title">把论文留在本地，<br>把精力还给思考。</h2>
+        <p>原稿、译文、高亮与批注保存在你的电脑本地；新账号完成邮箱验证即享 7 天全功能免费试用，翻译与助读由你自配的模型服务驱动。</p>
+        <ul class="download-perks">
+          <li>Windows 10 / 11 (x64) 原生安装</li>
+          <li>支持 PDF、扫描件与 Word (.docx)</li>
+          <li>后台自动检查并静默下载更新</li>
+        </ul>
+        <a class="download-github" href="https://github.com/XIA-J-B/ParallelTranslation" target="_blank" rel="noopener noreferrer">访问 GitHub 项目主页 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="download-card">
+        <div class="download-platform">
+          <svg class="windows-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 4 8-1v8H2zm10-1.3 10-1.4V11H12zM2 13h8v8l-8-1zm10 0h10v9.7l-10-1.4z"/></svg>
+          <div>
+            <h3>Windows 桌面版</h3>
+            <p>Windows 10 / 11 · 64 位（x64）</p>
+          </div>
+          <span class="version-tag">v<span data-release-version>0.1.95</span></span>
+        </div>
+        <dl class="release-details">
+          <div><dt>安装包大小</dt><dd data-release-size>194.8 MiB</dd></div>
+          <div><dt>发布日期</dt><dd data-release-date>2026-12-01</dd></div>
+        </dl>
+        <a class="button primary download-main download-link" href="https://github.com/XIA-J-B/ParallelTranslation/releases/download/v0.1.95/ParallelTranslation-Setup-0.1.95-x64.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下载安装包 <span>.exe</span></a>
+        <p class="download-help">安装包由 GitHub Releases 分发，免装 Python。若系统缺少 WebView2，安装程序会自动联网补装。</p>
+        <div class="release-links">
+          <a href="https://github.com/XIA-J-B/ParallelTranslation/releases" target="_blank" rel="noopener noreferrer">所有版本与更新日志 ↗</a>
+          <a href="https://github.com/XIA-J-B/ParallelTranslation/releases/download/v0.1.95/checksums.json">校验清单 ↓</a>
+        </div>
+        <details class="release-summary"><summary>查看 0.1.95 更新内容</summary><p>打通了跨多块碎裂的复杂行内公式段落全中文混排。以前包含嵌套根号分式、大括号定界符、多层上下标或证明末尾证毕方块（□）的段落，常会因公式被拆成多个片段而整段保留英文，或导致部分括号丢失；现在排版会完整缝合并原位搬运原生矢量公式，同时保留证毕方块不受遮挡，并自动识别附录与小节标题避免误吸上方公式符号。</p><p>新增带符号守恒校验的公式兜底重绘与逐行智能净空。当个别陌生公式无法直接匹配原文片段时，系统会先核对算符、变量与数值完全一致，再用离线矢量公式引擎补齐排入，避免因单处未见过的公式导致整段回退；含深下标或行内分式的段落仅在实际相碰的行间精确撑开间距，短公式句也会保持正常正文字号与原尺寸公式，不再缩成小字或压扁。</p><p>修复了带交叉引用或文献跳转链接的纯文字段落在紧邻展示公式时误触发回退的问题，并拦截了公式中间误混中文的异常译文片段。升级后重新打开已有论文会自动按新版引擎刷新缓存；此前因跨块复杂公式而整段保留英文的段落，重新翻译对应段落后即可生效。若原 PDF 底层文本流与下方独立公式硬耦合，或页面物理空间确实不足，仍会保守保留完整原文以免破坏公式。</p></details>
+        <details class="checksum"><summary>查看 SHA-256 校验值</summary><code id="sha256">362a9cb266874c2ce9aa60c4c5447d9eb9314457bbb2ad104b9173012f147edc</code><button id="copy-checksum" type="button">复制校验值</button><span id="copy-status" role="status"></span></details>
+      </div>
+    </section>
+
+    <section id="faq" tabindex="-1" class="faq container" aria-labelledby="faq-title">
+      <div>
+        <p class="eyebrow">答疑与边界</p>
+        <h2 id="faq-title">常见问题</h2>
+        <p>关于模型接入、数据隐私、批注互通与更新机制的清晰说明。更多文档与动态可在 <a href="https://github.com/XIA-J-B/ParallelTranslation#readme" target="_blank" rel="noopener noreferrer">GitHub 项目主页 ↗</a> 查看。</p>
+      </div>
+      <div class="faq-list">
+        <details><summary>需要自己配置 AI 模型吗？</summary><p>需要。翻译、文章速读与问答使用你自己配置的模型服务，支持 OpenAI 兼容的 Chat Completions 接口，也支持自定义 HTTP JSON Agent。设置页内置接入教程与连接测试，API 费用直接由对应服务商计费；内置离线教学论文无需配置即可体验。</p></details>
+        <details><summary>我的论文原稿和笔记保存在哪里？</summary><p>导入的 PDF / DOCX、译文、高亮、批注和笔记全部保存在本机（Windows 桌面版默认位于 %LOCALAPPDATA%\ParallelTranslation）。只有在触发翻译或 AI 助读时，所需文本、问题及必要页面图像才会发送到你配置的模型服务。</p></details>
+        <details><summary>支持哪些 PDF？扫描件也能翻译吗？</summary><p>支持原生文字 PDF、扫描版、文字转轮廓版及混合页面（单文件上限 50 MB、300 页）。扫描页可识别正文并按原栏回排译文，段末网址保持原位；图表、公式与上下标周边仅在可靠确认时排入译文，识别不清处保留原文（OCR 结果仍建议人工核对）。</p></details>
+        <details><summary>页旁批注怎么用？可以自定义头像和署名吗？</summary><p>划选文字后点「批注」，直接在页旁写下想法，正文始终可见不被遮挡。卡片显示头像、用户名、时间与内容，点击即可回跳原句。可在「个人主页 → 我的账户」修改头像和用户名，历史批注保留创建时的署名。<a href="#annotate-sample" data-start-annotation>现在在线试写一条 ↗</a></p></details>
+        <details><summary>如何与同事交换 Word 或 PDF 批注？</summary><p>在阅读器右上角点击「导出」，选择 Word（.docx）或 PDF。Word 审阅面板可直接查看选区、作者并继续回复或解决讨论；PDF 阅读器可查看高亮与便笺。收到同事批阅后的 DOCX 或 PDF，拖回软件首页即可打开为新文档，若匹配到原论文还支持仅合并批注。首页也可直接打开普通 DOCX，无需安装 Office。</p></details>
+        <details><summary>支持 macOS、Linux 或 Windows ARM 吗？</summary><p>目前仅提供 Windows 10 / 11 64 位（x64）桌面安装包，暂未提供 macOS、Linux 或 ARM64 版本。后续跨平台进展请留意 GitHub 发布页。</p></details>
+        <details><summary>软件如何更新？关闭窗口会中断翻译吗？</summary><p>运行中每小时自动检查并静默下载更新（收起到托盘同样生效），支持暂停与断点续传；下载完成后给出轻提示，点击「安装并重启」才会保存当前任务并升级，覆盖安装默认保留全部本地数据。关闭主窗口默认最小化到系统托盘，后台任务继续执行；如需彻底退出请使用托盘菜单。</p></details>
+        <details><summary>试用期与会员订阅怎样开通？</summary><p>新账号完成邮箱验证后自动获得 7 天全功能免费试用。试用与会员均需自配模型接口（API 费用由对应服务商结算）。试用结束后，可在软件内「订阅」页面查看基础版、Pro 与 MAX 权益，按需购买或兑换开通。</p></details>
+      </div>
+    </section>
   </main>
+
   <dialog id="reset-sample-dialog" aria-labelledby="reset-sample-title">
-    <form method="dialog"><h2 id="reset-sample-title">重置全部试读内容？</h2>
-      <p>三个选段中的高亮、批注、收藏和译文修改都会清除。可以先下载一份 Markdown 备份。</p>
-      <div class="editor-actions"><button class="button" value="cancel" autofocus>返回试读</button><button class="button primary" value="export">导出后重置</button><button class="sample-text-button" value="reset">直接重置</button></div>
+    <form method="dialog">
+      <h2 id="reset-sample-title">重置全部试读内容？</h2>
+      <p>三个选段中的高亮、批注、收藏和译文修改都会清除。你可以先导出 Markdown 备份再重置。</p>
+      <div class="editor-actions">
+        <button class="button" value="cancel" autofocus>返回试读</button>
+        <button class="button primary" value="export">导出后重置</button>
+        <button class="sample-text-button" value="reset">直接重置</button>
+      </div>
     </form>
   </dialog>
-  <footer class="site-footer container"><div class="footer-top"><a class="brand" href="#"><img src="assets/parallel.svg" width="32" height="32" alt=""><span>页间 <b>Parallel</b></span></a><p>让理解，在页间相遇。</p><a href="https://github.com/XIA-J-B/ParallelTranslation" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div><details id="attribution" class="attribution"><summary>演示素材与署名</summary><p>软件截图与交互选段使用离线教学论文 <a href="https://arxiv.org/abs/2506.17832v1" target="_blank" rel="noopener noreferrer"><cite>Leveling the Playing Field: Carefully Comparing Classical and Learned Controllers for Quadrotor Trajectory Tracking</cite></a>（2025），作者 Pratik Kunapuli、Jake Welde、Dinesh Jayaraman、Vijay Kumar，依 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 展示。中文译文与预置回答为 ParallelTranslation 项目的教学改编。首屏摘录取自该论文第 5 页，批注为教学示例。</p><p>标题字体使用 Noto Serif SC，依 SIL Open Font License 1.1 分发；<a href="assets/OFL.txt">查看字体许可</a>。</p></details><div class="footer-bottom"><span>ParallelTranslation · 为认真阅读而做</span><button class="motion-control" id="motion-toggle" type="button" aria-label="暂停网页动效" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="motion-pause" d="M5.5 4v8M10.5 4v8"/><path class="motion-play" d="m5 3 7 5-7 5Z"/></svg><span>暂停动效</span></button></div></footer>
+
+  <footer class="site-footer container">
+    <div class="footer-top">
+      <a class="brand" href="#"><img src="assets/parallel.svg" width="30" height="30" alt=""><span>页间 <b>Parallel</b></span></a>
+      <p>让理解，在页间相遇。</p>
+      <a href="https://github.com/XIA-J-B/ParallelTranslation" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+    <details id="attribution" class="attribution">
+      <summary>演示素材与字体署名</summary>
+      <p>软件截图与在线试读选段使用离线教学论文 <a href="https://arxiv.org/abs/2506.17832v1" target="_blank" rel="noopener noreferrer"><cite>Leveling the Playing Field: Carefully Comparing Classical and Learned Controllers for Quadrotor Trajectory Tracking</cite></a>（2025），作者 Pratik Kunapuli、Jake Welde、Dinesh Jayaraman、Vijay Kumar，依 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 展示。中文译文与预置解析为 ParallelTranslation 项目的教学改编，首屏摘录取自论文第 5 页，批注为教学示例。</p>
+      <p>标题字体使用 Noto Serif SC，依 SIL Open Font License 1.1 分发；<a href="assets/OFL.txt">查看字体许可</a>。</p>
+    </details>
+    <div class="footer-bottom">
+      <span>ParallelTranslation · 为认真阅读每一篇论文而做</span>
+      <button class="motion-control" id="motion-toggle" type="button" aria-label="暂停网页动效" hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path class="motion-pause" d="M5.5 4v8M10.5 4v8"/><path class="motion-play" d="m5 3 7 5-7 5Z"/></svg>
+        <span>暂停动效</span>
+      </button>
+    </div>
+  </footer>
+
   <div id="selection-popover" class="selection-popover" role="toolbar" aria-label="选中文字操作" hidden>
     <div class="selection-actions">
       <button id="selection-annotate" type="button">批注</button>
@@ -165,6 +435,7 @@
       <button type="button" data-highlight="purple" style="--swatch:#b39aef" aria-label="紫色高亮" aria-pressed="false"></button>
     </div>
   </div>
+
   <dialog id="preview-dialog" aria-labelledby="preview-heading">
     <div class="dialog-bar">
       <strong id="preview-heading">双语对照 · 浅色</strong>

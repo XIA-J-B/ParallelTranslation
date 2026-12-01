@@ -13,11 +13,11 @@ const previewScroll = document.querySelector('#preview-scroll');
 const previewSize = document.querySelector('#preview-size');
 const featureTabs = [...document.querySelectorAll('[data-showcase]')];
 const showcase = {
-  reader: { title: '对着原文读译文', description: '点击段落，两侧一起定位。翻译运行时，可以先读已完成的部分。', alt: '左侧为英文原文，右侧为中文译文，两栏显示同一篇论文。' },
-  annotations: { panelWidth: 540, title: '把疑问写在原句旁', description: '选中文字，在页旁写下批注。下次阅读时，点击批注编号即可回到这段原文。', alt: '论文右侧的批注卡片显示头像、作者、时间和批注内容。' },
-  quickread: { panelWidth: 680, title: '先了解论文研究了什么', description: '从研究问题、方法和发现读起，再沿着建议的阅读路线回到正文。', alt: '文章速读面板列出研究问题、方法主线、发现与建议阅读路线。' },
-  citation: { panelWidth: 680, title: '带着选中的句子提问', description: '在原文中选取想问的内容，读完回答后，点击引用回到出处。', alt: '助读面板展示与原文选段相关的问题、回答及来源引用。' },
-  notes: { panelWidth: 680, title: '把回答和出处一起保存', description: '将有用的回答收藏到阅读笔记，整理时可导出 Markdown。', alt: '阅读笔记面板显示已保存的问答、来源引用与 Markdown 导出按钮。' }
+  reader: { title: '原文与译文并排，点击段落即刻对齐', description: '完整保留论文原始分栏、公式与图表脉络。翻译流式推进，无需等整篇跑完即可开始精读。', alt: '左侧为英文原文，右侧为中文译文，两栏显示同一篇论文。' },
+  annotations: { panelWidth: 540, title: '思路留在原句旁，讨论随文件流转', description: '划选原文或译文直接落笔，正文始终清晰不被遮挡。点击批注即可回跳定位，还支持随 Word 与 PDF 原生导出。', alt: '论文右侧的批注卡片显示头像、作者、时间和批注内容。' },
+  quickread: { panelWidth: 680, title: '先摸清全文骨架，再决定精读顺序', description: '开篇即可提炼研究问题、核心方法、关键结论与建议阅读路线，帮你快速判断这篇文献值不值得深挖。', alt: '文章速读面板列出研究问题、方法主线、发现与建议阅读路线。' },
+  citation: { panelWidth: 680, title: '划选难句发问，每条回答都有出处', description: '带着具体公式或长难句向 AI 提问，读懂解释后轻点引用标记，视线立刻回到论文原处。', alt: '助读面板展示与原文选段相关的问题、回答及来源引用。' },
+  notes: { panelWidth: 680, title: '把零散洞见，沉淀成可复用的笔记', description: '一键收藏有价值的问答与出处片段，连同批注和修改后的译文，随时导出为整洁的 Markdown。', alt: '阅读笔记面板显示已保存的问答、来源引用与 Markdown 导出按钮。' }
 };
 let selectedFeature;
 let previewTheme = root.dataset.theme;
@@ -169,7 +169,7 @@ function applyTheme(theme) {
   root.dataset.theme = theme;
   themeButton.setAttribute('aria-label', `切换到${theme === 'dark' ? '浅' : '深'}色主题`);
   themeButton.title = themeButton.getAttribute('aria-label');
-  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#121418' : '#f4f1ea';
+  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0f1116' : '#f7f4ed';
 }
 applyTheme(root.dataset.theme);
 themeButton.hidden = false;
@@ -269,3 +269,12 @@ header.addEventListener('focusout', event => {
 });
 compactNav.addEventListener('change', syncMenu);
 syncMenu();
+
+document.querySelectorAll('.capability-card').forEach(card => {
+  card.addEventListener('pointermove', event => {
+    if (root.dataset.motion === 'off') return;
+    const box = card.getBoundingClientRect();
+    card.style.setProperty('--spot-x', `${Math.round(event.clientX - box.left)}px`);
+    card.style.setProperty('--spot-y', `${Math.round(event.clientY - box.top)}px`);
+  }, { passive: true });
+});
