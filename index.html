@@ -48,11 +48,11 @@
   <main id="main">
     <section class="hero container" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <a class="release-note" href="https://github.com/XIA-J-B/ParallelTranslation/releases/tag/v0.1.101" target="_blank" rel="noopener noreferrer"><span class="release-dot"></span><span>v<span data-release-version>0.1.101</span> · 版本更新</span><span aria-hidden="true">↗</span></a>
+        <a class="release-note" href="https://github.com/XIA-J-B/ParallelTranslation/releases/tag/v0.1.102" target="_blank" rel="noopener noreferrer"><span class="release-dot"></span><span>v<span data-release-version>0.1.102</span> · 版本更新</span><span aria-hidden="true">↗</span></a>
         <h1 id="hero-title"><span class="hero-line">原位对照读论文，</span><br><span class="hero-line">把思考留在<span class="title-accent">页旁</span>。</span></h1>
         <p class="hero-description">专为 Windows 打造的学术文献精读工作台。保留 PDF 与 Word 原有分栏、图表与矢量公式，支持页旁批注、循证 AI 助读与原生批注互通，让读英文论文像翻阅母语专著一样顺手。</p>
         <div class="hero-actions">
-          <a class="button primary large hero-download download-link" href="https://github.com/XIA-J-B/ParallelTranslation/releases/download/v0.1.101/ParallelTranslation-Setup-0.1.101-x64.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下载 Windows 版</a>
+          <a class="button primary large hero-download download-link" href="https://github.com/XIA-J-B/ParallelTranslation/releases/download/v0.1.102/ParallelTranslation-Setup-0.1.102-x64.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下载 Windows 版</a>
           <a class="button secondary large" href="#annotate-sample" data-start-annotation><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4zM8 8h8m-8 4h5"/></svg>在线试写批注</a>
         </div>
         <p class="hero-meta">适用 Windows 10 / 11 x64<span aria-hidden="true"> · </span>本地保存数据<span aria-hidden="true"> · </span>网页免配置试读</p>
@@ -351,20 +351,20 @@
             <h3>Windows 桌面版</h3>
             <p>Windows 10 / 11 · 64 位（x64）</p>
           </div>
-          <span class="version-tag">v<span data-release-version>0.1.101</span></span>
+          <span class="version-tag">v<span data-release-version>0.1.102</span></span>
         </div>
         <dl class="release-details">
-          <div><dt>安装包大小</dt><dd data-release-size>194.9 MiB</dd></div>
+          <div><dt>安装包大小</dt><dd data-release-size>195.0 MiB</dd></div>
           <div><dt>发布日期</dt><dd data-release-date>2026-12-02</dd></div>
         </dl>
-        <a class="button primary download-main download-link" href="https://github.com/XIA-J-B/ParallelTranslation/releases/download/v0.1.101/ParallelTranslation-Setup-0.1.101-x64.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下载安装包 <span>.exe</span></a>
+        <a class="button primary download-main download-link" href="https://github.com/XIA-J-B/ParallelTranslation/releases/download/v0.1.102/ParallelTranslation-Setup-0.1.102-x64.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下载安装包 <span>.exe</span></a>
         <p class="download-help">安装包由 GitHub Releases 分发，免装 Python。若系统缺少 WebView2，安装程序会自动联网补装。</p>
         <div class="release-links">
           <a href="https://github.com/XIA-J-B/ParallelTranslation/releases" target="_blank" rel="noopener noreferrer">所有版本与更新日志 ↗</a>
-          <a href="https://github.com/XIA-J-B/ParallelTranslation/releases/download/v0.1.101/checksums.json">校验清单 ↓</a>
+          <a href="https://github.com/XIA-J-B/ParallelTranslation/releases/download/v0.1.102/checksums.json">校验清单 ↓</a>
         </div>
-        <details class="release-summary"><summary>查看 0.1.101 更新内容</summary><p>修复多种论文正文与表格旁文字整段保留原文未排入的问题：当正文在图或窄表旁绕排且因两端对齐被拆成同行碎片、或紧凑三线表表注偏左且左侧正文正好在表旁结束时，不再误判重叠或被表格吞并，现在会按原栏位正常排入中文译文。同时修复首页隐藏裁剪图遮挡主标题、封面机构行被吸入首图区域，以及带闭合引号的斜体引文末行被误判为小标题导致整段回退的问题。</p><p>修复密集学术表格中因局部字号切换触发的整页连带回退：当表格同一行存在字号变化（如小型大写字母与普通字体混排）时，不再导致同列保留数值水平漂移，单个无法安全排印的单元格也改为独立保留原文，不再把同页其余正常表格块一并回滚。同时增强左对齐折行表头、多行锚定表行，以及紧贴表格横线下方首行行内公式的排印与冲突保护，减少不必要的整格英文保留。</p><p>修复嵌套子列表、行内项目符号与代码提示词块中的排版回退：外层列表紧跟缩进子列表时不再漏识别为列表，译文将多个项目符号合并在同一行时也能按原条目数自动恢复分段，并避免将正文中的“e.g.”误判为字母列表序号。包含字面反斜杠转义（如 JSON 提示词中的 \n）且不含数学公式的文本块不再误报“局部公式待核”。此外修复了含多链接目录或算法块页面在整篇导出时偶发的链接清理异常。</p><p>升级后重新打开已有论文会自动按新版排版引擎刷新排版缓存，已保存的译文、对话、批注与笔记均完整保留，无需重新翻译。对于译文在原字号下超出单元格物理宽度、缺少列分隔或与复杂图内墨迹紧密耦合的区域，仍会保守保留原文以避免重叠或破坏公式。</p></details>
-        <details class="checksum"><summary>查看 SHA-256 校验值</summary><code id="sha256">378ed1a3b8229e04808471ba7c9fdd70941fcebbe1b2ee48c5d1b4422e834faf</code><button id="copy-checksum" type="button">复制校验值</button><span id="copy-status" role="status"></span></details>
+        <details class="release-summary"><summary>查看 0.1.102 更新内容</summary><p>导入普通论文 PDF 开始翻译时，不再等待整篇图内文字识别和表格单元格核验全部完成后才进入术语准备：正文提取、高密度矢量图解析与像素分析已全面提速，图内文字 OCR 与表格核验改为在生成和核对术语期间后台并行完成，确认术语并开始翻译前自动汇合，导入到生成术语的等待显著缩短。纯扫描件、无正文图页以及含批注的 Word/PDF 仍会在导入阶段同步完成识别，以保证正文和批注锚点完整。</p><p>AI 助读默认思考模式调整为“深度”，新对话默认提供更完整的论文分析与可点击依据；同时修复了“普通”模式下对译文区域框选或附截图提问时，因译文引用标识未能回溯到对应原文区而误报“尚无法核实”的问题，普通模式现已能正常结合译文截图与对应原文作答。</p><p>修复多类期刊论文（如 Wiley、Elsevier 等）在译文重排时出现的整页回退、局部字形漂移与表格异常：补全零行距软连字符文本隔离与局部补排防护，避免擦除原文时牵连整段或整页错位；修复 PDFium 字形边界去重、块首粘连小字号下标与尾部公式分离，以及跨双栏宽表被短表注裁断、表内连续英文单词被误切分和含矢量上下标的数值单元格被误判改数的问题。同时修复上移后的“References”标题未能替换为“参考文献”、多列表头首列“References.”被误判为参考文献，以及未改译的 DOI 与收稿日期印记报字号不足回退的问题。</p><p>升级后重新打开已有论文会自动按新版排版引擎与翻译策略刷新缓存，已保存的译文、对话、批注与笔记均完整保留，无需全文重译。整页扫描件仍需先完成正文 OCR 才能自动生成术语；译文在原字号下超出物理宽度或与复杂图内墨迹紧密耦合的区域，仍会保守保留原文以避免重叠或破坏公式。</p></details>
+        <details class="checksum"><summary>查看 SHA-256 校验值</summary><code id="sha256">468ea43091725ada86f9ef76b3b25db22263c38236271223ca8ce574f9c0f7d1</code><button id="copy-checksum" type="button">复制校验值</button><span id="copy-status" role="status"></span></details>
       </div>
     </section>
 
