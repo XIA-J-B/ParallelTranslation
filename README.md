@@ -8,13 +8,13 @@
 
 <!-- release-notes:start -->
 
-## 最新版本 · [v0.1.107](https://github.com/XIA-J-B/ParallelTranslation/releases/tag/v0.1.107)
+## 最新版本 · [v0.1.108](https://github.com/XIA-J-B/ParallelTranslation/releases/tag/v0.1.108)
 
-桌面版打开工作台、阅读论文和保存译文时无需监听本机端口。即使 8765 正被其他软件使用，也可以直接双击启动。已有模型配置、阅读位置和草稿可在升级后继续使用。
+修复 Windows 桌面版从磁盘导入文件时误报格式无效的问题。现在可以重新选择原来的 PDF 或 Word 文档，也可以正常向 AI 助读添加本地截图。
 
-在模型设置中点击 Command Code 登录，会打开独立的官方授权窗口。完成授权后可回到工作台继续使用。
+首次设置完成后，点击「开始使用」进入文档库，软件会在本次运行中自动检查更新。
 
-从网页版迁入时，先在原浏览器的「个人主页 → 软件设置」导出口令加密的设置文件，再到桌面版导入。论文和已保存的译文仍可通过旧版文件夹导入。
+Command Code 授权窗口最小化后，点击「显示授权窗口」即可恢复窗口，继续本次登录。
 
 [全部版本记录](https://github.com/XIA-J-B/ParallelTranslation/releases)
 
