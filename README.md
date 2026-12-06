@@ -8,13 +8,13 @@
 
 <!-- release-notes:start -->
 
-## 最新版本 · [v0.1.108](https://github.com/XIA-J-B/ParallelTranslation/releases/tag/v0.1.108)
+## 最新版本 · [v0.1.109](https://github.com/XIA-J-B/ParallelTranslation/releases/tag/v0.1.109)
 
-修复 Windows 桌面版从磁盘导入文件时误报格式无效的问题。现在可以重新选择原来的 PDF 或 Word 文档，也可以正常向 AI 助读添加本地截图。
+改善含公式和代码的论文翻译。修复部分正文被误识别成公式而漏译的问题，保留程序变量、函数名和下划线，命令行注释也能随原命令正确排版。
 
-首次设置完成后，点击「开始使用」进入文档库，软件会在本次运行中自动检查更新。
+译文 PDF 支持完整短公式随句换行，并改善跨段公式周围的中文排版。复杂公式优先保留原式及编号，仍需核对的区域会在排版详情中显示。
 
-Command Code 授权窗口最小化后，点击「显示授权窗口」即可恢复窗口，继续本次登录。
+打开已有译文时，配置模型后可局部修复受影响的句段，人工编辑的内容可在排版详情中查看修复建议。阅读器分别显示译文保存进度和 PDF 正文排入状态，便于发现尚未完整排版的内容。
 
 [全部版本记录](https://github.com/XIA-J-B/ParallelTranslation/releases)
 
