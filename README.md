@@ -8,13 +8,11 @@
 
 <!-- release-notes:start -->
 
-## 最新版本 · [v0.1.116](https://github.com/XIA-J-B/ParallelTranslation/releases/tag/v0.1.116)
+## 最新版本 · [v0.1.117](https://github.com/XIA-J-B/ParallelTranslation/releases/tag/v0.1.117)
 
-打开书库里的 PDF 时，原文页面可先显示，文字选区、目录和其他阅读功能随后加载。导入新 PDF 时，也可在后台提取正文期间先看原文。
+导入论文进行翻译时，恢复先整理文档并生成术语方案的流程。确认术语后开始翻译，翻译完成并完成原版式排版后自动打开阅读器；勾选「仅读原文」时仍可直接打开原文。
 
-原版式 WebView 译文在准备时会显示进度。等待期间可以切换到原文，准备失败后可在阅读器中重试。
-
-改善原文和 WebView 译文的文字选区，让高亮更贴合实际字形。翻译任务会等待正文提取完成后再开始，后台准备阅读页面时可以继续查看书库。
+修复导入论文后立刻删除时卡在「正在删除…」的问题。后台提取正文期间删除论文会正常关闭弹窗并从书库移除，迟到的提取结果不会再写回书库。
 
 [全部版本记录](https://github.com/XIA-J-B/ParallelTranslation/releases)
 
