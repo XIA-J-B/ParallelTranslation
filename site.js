@@ -13,11 +13,12 @@ const previewScroll = document.querySelector('#preview-scroll');
 const previewSize = document.querySelector('#preview-size');
 const featureTabs = [...document.querySelectorAll('[data-showcase]')];
 const showcase = {
-  reader: { title: '原文与译文并排，点击段落即刻对齐', description: '完整保留论文原始分栏、公式与图表脉络。翻译流式推进，无需等整篇跑完即可开始精读。', alt: '左侧为英文原文，右侧为中文译文，两栏显示同一篇论文。' },
-  annotations: { panelWidth: 540, title: '思路留在原句旁，讨论随文件流转', description: '划选原文或译文直接落笔，正文始终清晰不被遮挡。点击批注即可回跳定位，还支持随 Word 与 PDF 原生导出。', alt: '论文右侧的批注卡片显示头像、作者、时间和批注内容。' },
-  quickread: { panelWidth: 680, title: '先摸清全文骨架，再决定精读顺序', description: '开篇即可提炼研究问题、核心方法、关键结论与建议阅读路线，帮你快速判断这篇文献值不值得深挖。', alt: '文章速读面板列出研究问题、方法主线、发现与建议阅读路线。' },
-  citation: { panelWidth: 680, title: '划选难句发问，每条回答都有出处', description: '带着具体公式或长难句向 AI 提问，读懂解释后轻点引用标记，视线立刻回到论文原处。', alt: '助读面板展示与原文选段相关的问题、回答及来源引用。' },
-  notes: { panelWidth: 680, title: '把零散洞见，沉淀成可复用的笔记', description: '一键收藏有价值的问答与出处片段，连同批注和修改后的译文，随时导出为整洁的 Markdown。', alt: '阅读笔记面板显示已保存的问答、来源引用与 Markdown 导出按钮。' }
+  reader: { version: 'release-0.1.19', title: '左右并排，点击段落两边对齐', description: '保留原文的分栏、公式与图表位置。翻完几页就可以先读，不用等整篇结束。', alt: '左侧为英文原文，右侧为中文译文，两栏显示同一篇论文。' },
+  library: { version: 'release-0.1.54', title: '按译文状态筛选，大屏直接找论文', description: '左侧按全部、已翻译、仅原文与处理中分类，右侧支持搜索、排序，以及书架网格与列表切换。', alt: '左侧导航边栏与右侧书架网格展示离线教学论文。' },
+  annotations: { version: 'release-0.1.19', panelWidth: 540, title: '批注落在页旁，不遮挡正文', description: '选中原文或译文就能记下想法，点批注卡片回到对应句子，导出 Word 或 PDF 时批注会一起带走。', alt: '论文右侧的批注卡片显示头像、作者、时间和批注内容。' },
+  quickread: { version: 'release-0.1.19', panelWidth: 680, title: '先看结构，再决定精读哪几节', description: '提炼论文的问题、方法、主要结论和阅读顺序，拿到新论文时少走弯路。', alt: '文章速读面板列出研究问题、方法主线、发现与建议阅读路线。' },
+  citation: { version: 'release-0.1.19', panelWidth: 680, title: '带着具体段落问，回答标明出处', description: '遇到难懂的推导或长句直接引用提问，点回答里的引用编号跳回原文核对。', alt: '助读面板展示与原文选段相关的问题、回答及来源引用。' },
+  notes: { version: 'release-0.1.19', panelWidth: 680, title: '把问答、出处和批注收在一起', description: '读完一篇后，可以把收藏的回答、页旁批注和改过的译文一起导出为 Markdown。', alt: '阅读笔记面板显示已保存的问答、来源引用与 Markdown 导出按钮。' }
 };
 let selectedFeature;
 let previewTheme = root.dataset.theme;
@@ -27,7 +28,7 @@ function featureLabel() {
   return document.getElementById(`tab-${selectedFeature}`).textContent;
 }
 function fullScreenshot(feature, theme) {
-  return `assets/${feature}-${theme}.png?v=release-0.1.19`;
+  return `assets/${feature}-${theme}.png?v=${showcase[feature].version}`;
 }
 function preparePreview(feature, priority) {
   const panelWidth = compactPreview.matches && showcase[feature].panelWidth;
@@ -45,7 +46,7 @@ function preparePreview(feature, priority) {
   frame = { image, ready: false };
   preparedPreviews.set(name, frame);
   frame.loaded = image.decode().catch(() => {
-    image.src = `assets/${name}.png?v=release-0.1.19`;
+    image.src = `assets/${name}.png?v=${showcase[feature].version}`;
     return image.decode();
   }).then(() => {
     frame.ready = true;
@@ -65,6 +66,7 @@ function setPreview(theme) {
   const frame = preparePreview(selectedFeature, 'high');
   const index = featureTabs.findIndex(tab => tab.dataset.showcase === selectedFeature);
   previewPicture.style.setProperty('--preview-strip', `url("assets/preview/strip-${compactPreview.matches ? 'panel-' : ''}${theme}.webp")`);
+  previewPicture.style.setProperty('--preview-strip-size', `${featureTabs.length * 100}%`);
   previewPicture.style.setProperty('--preview-position', `${index / (featureTabs.length - 1) * 100}%`);
   previewPicture.style.setProperty('--preview-ratio', `${frame.image.getAttribute('width')} / ${frame.image.getAttribute('height')}`);
   requestedFrame = frame;
@@ -169,13 +171,12 @@ function applyTheme(theme) {
   root.dataset.theme = theme;
   themeButton.setAttribute('aria-label', `切换到${theme === 'dark' ? '浅' : '深'}色主题`);
   themeButton.title = themeButton.getAttribute('aria-label');
-  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0f1116' : '#f7f4ed';
+  document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#111319' : '#f6f3ec';
 }
 applyTheme(root.dataset.theme);
 themeButton.hidden = false;
 selectLinkedFeature();
 compactPreview.addEventListener('change', () => {
-  preparedPreviews.clear();
   setPreview(previewTheme);
 });
 if ('IntersectionObserver' in window) {
@@ -213,7 +214,7 @@ openPreview.addEventListener('click', event => {
     original.id = 'dialog-image';
     original.alt = showcase[selectedFeature].alt;
     const position = previewPicture.style.getPropertyValue('--preview-position');
-    original.style.background = `url("assets/preview/strip-${previewTheme}.webp") ${position} top / 500% 100% no-repeat`;
+    original.style.background = `url("assets/preview/strip-${previewTheme}.webp") ${position} top / ${featureTabs.length * 100}% 100% no-repeat`;
     original.src = openPreview.href;
     dialogImage.replaceWith(original);
     dialogImage = original;
@@ -269,12 +270,3 @@ header.addEventListener('focusout', event => {
 });
 compactNav.addEventListener('change', syncMenu);
 syncMenu();
-
-document.querySelectorAll('.capability-card').forEach(card => {
-  card.addEventListener('pointermove', event => {
-    if (root.dataset.motion === 'off') return;
-    const box = card.getBoundingClientRect();
-    card.style.setProperty('--spot-x', `${Math.round(event.clientX - box.left)}px`);
-    card.style.setProperty('--spot-y', `${Math.round(event.clientY - box.top)}px`);
-  }, { passive: true });
-});
