@@ -52,7 +52,7 @@
         <h1 id="hero-title"><span class="hero-line">英文论文，</span><br><span class="hero-line">原位对照读。</span></h1>
         <p class="hero-description">给 Windows 做的双语论文阅读器。打开 PDF 或 Word，原文与中文译文并排显示，原有分栏、公式与图表都留在原处。遇到关键句顺手高亮、在页旁记批注，或引用原文向你自己的模型提问。</p>
         <div class="hero-actions">
-          <a class="button primary large hero-download download-link" href="https://github.com/XIA-J-B/ParallelTranslation/releases/download/v3.3.0/ParallelTranslation-Setup-3.3.0-x64.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下载 Windows 版</a>
+          <a class="button primary large hero-download download-link" href="https://github.com/XIA-J-B/ParallelTranslation/releases/download/v3.3.0/ParallelTranslation-Setup-3.3.0-x64.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下载 Windows 个人版</a>
           <a class="button secondary large" href="#annotate-sample" data-start-annotation>在网页里试读</a>
         </div>
         <p class="hero-meta">Windows 10 / 11 (x64)<span aria-hidden="true"> · </span>文档与批注存本机<span aria-hidden="true"> · </span>内置离线示例</p>
@@ -265,9 +265,9 @@
         </article>
         <article class="capability-card">
           <span class="capability-num" aria-hidden="true">02</span>
-          <h3>自配模型接口</h3>
-          <p>支持 DeepSeek 官方、OpenAI 兼容接口和自定义 HTTP 接口，费用直接付给服务商。</p>
-          <div class="capability-example"><span class="capability-tag">DeepSeek</span><span class="capability-tag">OpenAI 兼容</span><span class="capability-tag">自定义 HTTP</span></div>
+          <h3>选择翻译模型</h3>
+          <p>可登录自己的 ChatGPT 账号使用套餐额度，也可配置 DeepSeek、OpenAI 兼容接口或自定义 HTTP 接口。</p>
+          <div class="capability-example"><span class="capability-tag">ChatGPT</span><span class="capability-tag">DeepSeek</span><span class="capability-tag">OpenAI 兼容</span><span class="capability-tag">自定义 HTTP</span></div>
         </article>
         <article class="capability-card">
           <span class="capability-num" aria-hidden="true">03</span>
@@ -326,7 +326,7 @@
         <li>
           <span class="step-index">03</span>
           <h3>接入模型，拖入自己的论文</h3>
-          <p>在左下角「模型设置」填入接口与密钥，把 PDF 或 Word（.docx）拖进文档库即可开始翻译。</p>
+          <p>打开「模型设置」，登录 ChatGPT 或配置模型接口，再把 PDF 或 Word（.docx）拖进文档库。</p>
         </li>
       </ol>
     </section>
@@ -334,8 +334,8 @@
     <section id="download" tabindex="-1" class="download-section container" aria-labelledby="download-title">
       <div class="download-intro">
         <span class="note-tag">Windows 客户端</span>
-        <h2 id="download-title">下载桌面版</h2>
-        <p>原稿、译文、高亮和批注全部保存在本机硬盘。新账号验证邮箱后自动获得 7 天全功能试用；翻译与助读调用你自己配置的模型接口。</p>
+        <h2 id="download-title">下载个人本地版</h2>
+        <p>仅供个人在本机使用。安装包内置 Codex，无需另装。从普通版升级后，请在模型设置中重新登录 ChatGPT。原稿、译文和批注保留在本机。</p>
         <ul class="download-perks">
           <li>Windows 10 / 11（64 位 x64）原生安装</li>
           <li>支持原生 PDF、扫描 PDF 与 Word（.docx）</li>
@@ -374,14 +374,14 @@
         <p>关于模型接口、本地存储、扫描件、批注互通和软件更新。更多说明见 <a href="https://github.com/XIA-J-B/ParallelTranslation#readme" target="_blank" rel="noopener noreferrer">GitHub 主页 ↗</a>。</p>
       </div>
       <div class="faq-list">
-        <details><summary>需要自己配置 AI 模型吗？</summary><p>需要。翻译、文章速读与问答调用你自己配置的模型服务，支持 DeepSeek 官方、OpenAI 兼容的 Chat Completions 接口，以及自定义 HTTP JSON 接口。软件内带有接入指引和连通测试，API 费用直接由服务商计费；内置离线教学论文不配模型也能体验。</p></details>
+        <details><summary>使用 ChatGPT 翻译需要 API Key 吗？</summary><p>不需要。在「模型设置」中选择 ChatGPT，登录后选择模型并保存。首次全文翻译会自动生成一次文章速读，原文和必要的图像将发送给 OpenAI。翻译和速读都会消耗套餐额度，续译不会重复生成速读。</p></details>
         <details><summary>论文原稿和笔记保存在哪里？</summary><p>导入的 PDF / DOCX、译文、高亮、批注和笔记全部保存在本机（Windows 默认位于 %LOCALAPPDATA%\ParallelTranslation）。只有在执行翻译或 AI 助读时，所需文本、问题及必要页面图像才会发送到你配置的模型服务。</p></details>
         <details><summary>支持哪些 PDF？扫描件也能翻译吗？</summary><p>支持原生文字 PDF、扫描版、文字转轮廓版及混合页面（单文件上限 50 MB、300 页）。扫描页可识别正文并按原栏回排译文，段末网址保持原位；图表、公式与上下标周边只在可靠确认时排入译文，识别不清处保留原文（OCR 结果仍建议核对）。</p></details>
         <details><summary>页旁批注怎么用？可以改头像和用户名吗？</summary><p>划选文字后点「批注」，直接在页旁写下想法，正文始终不被遮挡。批注卡片显示头像、用户名、时间和内容，点击跳回原句。在「个人主页 → 我的账户」可修改头像和用户名，历史批注保留创建时的署名。<a href="#annotate-sample" data-start-annotation>在线试写一条 ↗</a></p></details>
         <details><summary>怎么和同事交换 Word 或 PDF 批注？</summary><p>在阅读器右上角点「导出」，选 Word（.docx）或 PDF。Word 审阅面板可直接查看选区、作者并回复；PDF 阅读器可查看高亮与便笺。收到同事批注后的 DOCX 或 PDF，拖回文档库就能打开为独立副本，匹配到原论文时还支持仅合并批注。普通 DOCX 也可直接打开，不需要安装 Office。</p></details>
         <details><summary>支持 macOS、Linux 或 Windows ARM 吗？</summary><p>目前只有 Windows 10 / 11 64 位（x64）安装包，暂未提供 macOS、Linux 或 ARM64 版本。后续跨平台进展会发布在 GitHub Releases。</p></details>
         <details><summary>软件怎么更新？关闭窗口会中断翻译吗？</summary><p>运行中每小时自动检查并静默下载更新（收起到托盘同样生效），支持暂停与断点续传；下载完后轻提示，点「安装并重启」才会保存任务并升级，覆盖安装保留全部本地数据。点关闭默认收起到系统托盘，后台任务继续运行；彻底退出请用托盘菜单。</p></details>
-        <details><summary>试用期与订阅怎么算？</summary><p>新账号验证邮箱后自动获得 7 天全功能免费试用。试用与会员均需自配模型接口（API 费用由对应服务商结算）。试用结束后，可在软件「订阅」页查看基础版、Pro 与 MAX 权益，按需购买或兑换。</p></details>
+        <details><summary>用 ChatGPT 套餐翻译需要页间会员吗？</summary><p>使用自己的 ChatGPT 套餐翻译和生成文章速读无需页间会员。使用其他模型接口时，相关功能仍按应用内的权限设置开放，接口费用由对应服务商结算。</p></details>
       </div>
     </section>
   </main>
