@@ -48,11 +48,11 @@
   <main id="main">
     <section class="hero container" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <a class="release-note" href="https://github.com/XIA-J-B/ParallelTranslation/releases/tag/v3.4.1" target="_blank" rel="noopener noreferrer"><span class="release-dot"></span><span>v<span data-release-version>3.4.1</span> · 版本更新</span><span aria-hidden="true">↗</span></a>
+        <a class="release-note" href="https://github.com/XIA-J-B/ParallelTranslation/releases/tag/v3.4.2" target="_blank" rel="noopener noreferrer"><span class="release-dot"></span><span>v<span data-release-version>3.4.2</span> · 版本更新</span><span aria-hidden="true">↗</span></a>
         <h1 id="hero-title"><span class="hero-line">英文论文，</span><br><span class="hero-line">原位对照读。</span></h1>
         <p class="hero-description">给 Windows 做的双语论文阅读器。打开 PDF 或 Word，原文与中文译文并排显示。将 PDF 全文翻译为简体中文时，每译完一页就按原版式排好一页。边读边高亮、写批注，或引用原文向自己的模型提问。</p>
         <div class="hero-actions">
-          <a class="button primary large hero-download download-link" href="https://github.com/XIA-J-B/ParallelTranslation/releases/download/v3.4.1/ParallelTranslation-Setup-3.4.1-x64.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下载 Windows 个人版</a>
+          <a class="button primary large hero-download download-link" href="https://github.com/XIA-J-B/ParallelTranslation/releases/download/v3.4.2/ParallelTranslation-Setup-3.4.2-x64.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下载 Windows 个人版</a>
           <a class="button secondary large" href="#annotate-sample" data-start-annotation>在网页里试读</a>
         </div>
         <p class="hero-meta">Windows 10 / 11 (x64)<span aria-hidden="true"> · </span>文档与批注存本机<span aria-hidden="true"> · </span>内置离线示例</p>
@@ -350,20 +350,20 @@
             <h3>Windows 桌面版</h3>
             <p>Windows 10 / 11 · 64 位（x64）</p>
           </div>
-          <span class="version-tag">v<span data-release-version>3.4.1</span></span>
+          <span class="version-tag">v<span data-release-version>3.4.2</span></span>
         </div>
         <dl class="release-details">
           <div><dt>安装包大小</dt><dd data-release-size>382.3 MiB</dd></div>
           <div><dt>发布日期</dt><dd data-release-date>2026-12-26</dd></div>
         </dl>
-        <a class="button primary download-main download-link" href="https://github.com/XIA-J-B/ParallelTranslation/releases/download/v3.4.1/ParallelTranslation-Setup-3.4.1-x64.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下载安装包 <span>.exe</span></a>
+        <a class="button primary download-main download-link" href="https://github.com/XIA-J-B/ParallelTranslation/releases/download/v3.4.2/ParallelTranslation-Setup-3.4.2-x64.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下载安装包 <span>.exe</span></a>
         <p class="download-help">安装包由 GitHub Releases 分发，免装 Python。若系统缺少 WebView2，安装程序会自动联网补装。</p>
         <div class="release-links">
           <a href="https://github.com/XIA-J-B/ParallelTranslation/releases" target="_blank" rel="noopener noreferrer">所有版本与更新日志 ↗</a>
-          <a href="https://github.com/XIA-J-B/ParallelTranslation/releases/download/v3.4.1/checksums.json">校验清单 ↓</a>
+          <a href="https://github.com/XIA-J-B/ParallelTranslation/releases/download/v3.4.2/checksums.json">校验清单 ↓</a>
         </div>
-        <details class="release-summary"><summary>查看 3.4.1 更新内容</summary><p>简体中文译文较短时，页间会根据原文版面调整正文字号、行距和段距，减少页底和公式前的大片留白，让小节标题更接近原文位置。重新打开已翻译的论文即可使用本地译文更新排版，无需重新翻译。已设置的自定义排版会保留。</p><p>文章速读的“研究概述”和“研究背景分析”现在每段首行缩进两个汉字，带圆点的条目保持原有对齐方式。已生成的速读和收藏笔记也会按新样式显示。</p></details>
-        <details class="checksum"><summary>查看 SHA-256 校验值</summary><code id="sha256">21f0ffb2b7fd3e3625d9a02d8e32221d38a174e7bdbba7a5ad5172effd947f3a</code><button id="copy-checksum" type="button">复制校验值</button><span id="copy-status" role="status"></span></details>
+        <details class="release-summary"><summary>查看 3.4.2 更新内容</summary><p>修复部分扫描件和没有可选文字的 PDF 在启动翻译时长时间等待、提示超时后又自行开始翻译的问题。</p><p>改善这类论文的原位排版。正文中带有图号、单位或引文时，更多译文可以留在原页。遇到行内公式、上下标和图表时，页间会保留需要保护的原文，无法安全放回的译文仍可在附页阅读。</p></details>
+        <details class="checksum"><summary>查看 SHA-256 校验值</summary><code id="sha256">d7ff9832ba5443182679abd204defc5a8cbaac53341099760e79b53c7eb9a47e</code><button id="copy-checksum" type="button">复制校验值</button><span id="copy-status" role="status"></span></details>
       </div>
     </section>
 
