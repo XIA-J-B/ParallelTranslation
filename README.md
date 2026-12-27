@@ -8,11 +8,11 @@
 
 <!-- release-notes:start -->
 
-## 最新版本 · [v3.4.2](https://github.com/XIA-J-B/ParallelTranslation/releases/tag/v3.4.2)
+## 最新版本 · [v3.4.3](https://github.com/XIA-J-B/ParallelTranslation/releases/tag/v3.4.3)
 
-修复部分扫描件和没有可选文字的 PDF 在启动翻译时长时间等待、提示超时后又自行开始翻译的问题。
+首次导入文档准备翻译时，如果还没配置模型，页间会先打开模型设置，引导你登录或填写 API Key。保存后会继续导入刚才选好的文件，生成术语建议，等你核对后再开始翻译。
 
-改善这类论文的原位排版。正文中带有图号、单位或引文时，更多译文可以留在原页。遇到行内公式、上下标和图表时，页间会保留需要保护的原文，无法安全放回的译文仍可在附页阅读。
+想先读原文，可以在设置窗口选择「暂不设置，仅导入原文」。稍后在阅读器点击「翻译全文」时，页间会再次引导你设置模型。
 
 [全部版本记录](https://github.com/XIA-J-B/ParallelTranslation/releases)
 
